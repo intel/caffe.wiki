@@ -4,7 +4,7 @@ At the moment our multinode approach targets deep convolutional networks with a 
 
 There are two basic approaches at distributed neural networks training: data parallelization and model parallelization. Since the first one behaves better for mentioned above topologies, we focused on squeezing maximum from this approach. We will experiment with different approaches and you expect updates.
 
-Take a look at the specific how to. Please try cifar examples with multinode running on single machine and then proceed to Googlenet network.
+Take a look at the specific how to. Please try cifar examples with multinode running on single machine and then proceed to Googlenet topology.
 
 [[Training cifar10 examples using multiple processes on a single machine|Cifar multinode]]
 
