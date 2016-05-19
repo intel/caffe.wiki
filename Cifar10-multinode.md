@@ -16,7 +16,7 @@ It can be run using:
   * [[Cifar10 explicit parameter server with MPI|within MPI environment]]
 
 #### All reduce approach with implicit parameter server
-The all reduce approach tries to utilize the bandwidth more effectively. In the explicit parameter server approach, the clients are competing for server bandwidth, what will be a bottleneck in the end. With all reduce approach, gradients are accumulated and weights are broadcast by a structure of the tree, what will more effectively use the network resources. Specifically each internal node of the tree will only transmit data 3 times and will receive data 3 times (weights and gradients will be data of the same size).
+The all reduce approach tries to utilize the bandwidth more effectively. In the explicit parameter server approach, the clients are competing for server bandwidth, what will be a bottleneck in the end. With all reduce approach, gradients are accumulated and weights are broadcast by a structure of the tree, what will more effectively use the network resources. Specifically each internal node of the tree will only transmit data 3 times and will receive data 3 times (weights and gradients will be data of the same size). This should scale above 16 nodes.
 
 The all reduce approach can only be run within MPI environment, please take a look at the [[example|Cifar10 all reduce example]]
 
@@ -26,4 +26,14 @@ The all reduce approach doesn't have explicit parameter server and can be run on
 
 ### Data
 
+This very important part of distributed training. The data parallelization technique basically runs separate training instances on different batch of data. Implicit or explicit parameter server will receive calculated gradients from all instances, which then will be applied to current weights. It means that total batch size is equal to sum of batch sizes of all nodes.
+
+##### How to distribute data?
+
+The best approach is to divide your training data into disjoint subsets of roughly equal size. Distribute each subset into each node used for training. Run the multinode training with data layer set for prepared data, which means either preparing separate proto configurations or placing each subset in exactly the same location for each node. This is preferred, because you won't need to spend time on any data distribution in consecutive trainings.
+When distributing data this way, you can use any kind of data layer in topology configuration.
+
+Similar setup is to just distribute full data on each node and configure data layer to draw different subset on each node. When training on images, you can use ImageData layer, which have a configurable shuffle parameter. Since each node has its own unique randomizing seed, it will effectively draw unique image subset. For other data or lmdb/leveldb data layers, you have to randomize data when creating database differently on each node. For ImageData approach, please take a look at the [[example with googlenet|Googlenet multinode]]
+
+To make things simpler, we added RemoteData layer and DataServer, which can simulate above configurations. Please take a look at [[configuring RemoteData example|RemoteData configuration]] for further details.
 
