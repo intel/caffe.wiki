@@ -8,7 +8,8 @@ The basic scenario works like this:
 
 The mpirun (mpiexec) executes N (-n) processes on a comma separated list of hosts (-host). The process it executes multiple times is given as arguments together with command line options (very similar like running valgrind or gdb).
 So **/path/to/built/tools/caffe train --solver=/path/to/proto --param_server=mpi** will be executed N times on a single local host.
-There is on difference to how you run single node training: **--param_server=mpi**. It has no particular meaning except, that it executes different training mode. When this flag is passed, the train function will use all available processes in MPI COMM_WORLD to train together. Each node will have the settings of prepared solver proto file on each machine. In this example we run all processes on the same machine, so the proto configuration file won't differ.
+
+There is no difference to how you run single node training: **--param_server=mpi**. It has no particular meaning except, that it executes different training mode. When this flag is passed, the train function will use all available processes in MPI COMM_WORLD to train together. Each node will have the settings of prepared solver proto file on each machine. In this example we run all processes on the same machine, so the proto configuration file won't differ.
 
 
 
