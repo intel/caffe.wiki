@@ -33,8 +33,14 @@ Use line from what cmake did prompt in the first line
 * go up: 'cd ..'
 * build with make: 'make -C build -j 16'
 
-That should be it.
-
+That should be it. When running with cpu, it is recommended to use MKL blas for best performance. By default it is atlas, and you can try with that. You can try it with gpu in the same manner as single node without mpi.
 
 
 ### Using make
+
+The prepared make build system uses single file configuration (Makefile.config - example is in Makefile.config.example). All you need to do is to add two line:
+* USE_MPI := 1
+* CXX := /usr/bin/mpicxx
+Unfortunately you need to know the proper compiler (or see what cmake proposes).
+
+Everything by default is built in 'build' directory.
