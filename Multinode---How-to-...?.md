@@ -2,7 +2,7 @@
 
 At the moment our multinode approach targets deep convolutional networks with a high compute time in proportion to the weights memory, like GoogleNet or NiN.
 
-There are two basic approaches at distributed neural networks training: data parallelization and model parallelization. Since the first one behaves better for mentioned above topologies, we focused on squeezing maximum from this approach. We will experiment with different approaches and you expect updates.
+There are two basic approaches at distributed neural networks training: data parallelization and model parallelization. Since the first one behaves better for mentioned above topologies, we focused on squeezing maximum from this approach. Currently we have only completely synchronous approach, which is mathematically equal to single node training. We will experiment with different approaches (asynchronous and not) and you can expect more updates.
 
 Take a look at the specific how to. Please try cifar examples with multinode running on single machine and then proceed to Googlenet topology.
 
