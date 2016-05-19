@@ -2,6 +2,7 @@
 
 In this 'how to' section, we'll try to explain how to run distributed training on a single machine using local interprocess communication.
 The cifar10 is not a network, that scales well with given approach and this example is only for the educational purpose.
+Before you start distributed training, please follow [single node tutorial for cifar10](http://caffe.berkeleyvision.org/gathered/examples/cifar10.html). You need to have all of that prepared before you can proceed further.
 
 ### Approaches
 
