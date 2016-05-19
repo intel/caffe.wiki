@@ -6,7 +6,7 @@ There are two basic approaches at distributed neural networks training: data par
 
 Take a look at the specific how to. Please try cifar examples with multinode running on single machine and then proceed to Googlenet network.
 
-[[Training cifar10 example on single node|Cifar multinode]]
+[[Training cifar10 examples using multiple processes on a single machine|Cifar multinode]]
 
 After getting familiar with cifar on single machine, dive into how to run Googlenet on multiple machines.
 
