@@ -38,7 +38,7 @@ That should be it. When running with cpu, it is recommended to use MKL blas for 
 
 ### Using make
 
-The prepared make build system uses single file configuration (Makefile.config - example is in Makefile.config.example). All you need to do is to add two line:
+The prepared make build system uses single file configuration (Makefile.config - example is in Makefile.config.example). All you need to do is to add two lines:
 * USE_MPI := 1
 * CXX := /usr/bin/mpicxx
 Unfortunately you need to know the proper compiler (or see what cmake proposes).
