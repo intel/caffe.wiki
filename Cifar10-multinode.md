@@ -11,9 +11,9 @@ There are multiple ways we can set our distributed training. Most of the differe
 
 This approach doesn't scale as well as the all reduce approach. However we can expect the explicit parameter server approach to work better for a few nodes (4-10 nodes). Also this approach can use different network protocols.
 It can be run using:
--- [[Cifar10 explicit parameter server with tcp|tcp]]
--- [[Cifar10 explicit parameter server with udp|udp]]
--- [[Cifar10 explicit parameter server with MPI|within MPI environment]]
+.. [[Cifar10 explicit parameter server with tcp|tcp]]
+.. [[Cifar10 explicit parameter server with udp|udp]]
+.. [[Cifar10 explicit parameter server with MPI|within MPI environment]]
 
 * all reduce approach with implicit parameter server
 The all reduce approach tries to utilize the bandwidth more effectively. In the explicit parameter server approach, the clients are competing for server bandwidth, what will be a bottleneck in the end. With all reduce approach, gradients are accumulated and weights are broadcast by a structure of the tree, what will more effectively use the network resources. Specifically each internal node of the tree will only transmit data 3 times and will receive data 3 times (weights and gradients will be data of the same size).
