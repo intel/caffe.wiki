@@ -21,7 +21,7 @@ We will try to add different protocols to the scheme below and make it more conf
 #### All reduce approach with implicit parameter server
 The all reduce approach tries to utilize the bandwidth more effectively. In the explicit parameter server approach, the clients are competing for server bandwidth, what will be a bottleneck in the end. With all reduce approach, gradients are accumulated and weights are broadcast by a structure of the tree, what will more effectively use the network resources. Specifically each internal node of the tree will only transmit data 3 times and will receive data 3 times (weights and gradients will be data of the same size). This should scale above 16 nodes.
 
-The all reduce approach can only be run within MPI environment, please take a look at the [[example|Cifar10 all reduce example]].
+The all reduce approach can only be run within MPI environment, please take a look at the [[tutorial how to train cifar10|Cifar10 all reduce example]].
 
 Basically you can enable distributed training mode using command line option: --param_server=...
 The explicit parameter server will expect address with protocol details: (tcp://..., udp://..., mpi://uid).
