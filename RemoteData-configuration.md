@@ -50,17 +50,17 @@ The data server will listen on some local interface on tcp port number 8888. Thi
 Now we have to change original proto configuration of the network. We need to replace the training phase data layer to use data from our data server.
 
 > layer { <br>                                                                 
-> &nbsp; &nbsp;  name: "cifar" <br>                                                  
-> &nbsp; &nbsp;  type: "RemoteData" <br>                                                              
-> &nbsp; &nbsp;  top: "data"    <br>                                                                  
-> &nbsp; &nbsp;  top: "label"  <br>                                                                   
-> &nbsp; &nbsp;  include {    <br>                                                                    
-> &nbsp; &nbsp; &nbsp; &nbsp; phase: TRAIN          <br>                                                         
-> &nbsp; &nbsp;  }          <br>                                                                      
-> &nbsp; &nbsp;  remote_data_param {          <br>                                                    
-> &nbsp; &nbsp; &nbsp; &nbsp; address: "tcp://127.0.0.1:8888"     <br>                                           
+> &nbsp; &nbsp;  name: "cifar" <br>                          
+> &nbsp; &nbsp;  type: "RemoteData" <br>  
+> &nbsp; &nbsp;  top: "data"  <br> 
+> &nbsp; &nbsp;  top: "label" <br>   
+> &nbsp; &nbsp;  include { <br>                            
+> &nbsp; &nbsp; &nbsp; &nbsp; phase: TRAIN  <br>            
+> &nbsp; &nbsp;  } <br> 
+> &nbsp; &nbsp;  remote_data_param { <br>                         
+> &nbsp; &nbsp; &nbsp; &nbsp; address: "tcp://127.0.0.1:8888" <br>                                           
 > &nbsp; &nbsp; &nbsp; &nbsp; cache_size: 1 <br>                                                             
-> &nbsp; &nbsp;  }               <br>                                                 
+> &nbsp; &nbsp;  } <br>                                                 
 > }
 
 ### Cache policy
