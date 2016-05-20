@@ -16,6 +16,8 @@ It can be run using:
   * [[udp|Cifar10 explicit parameter server with udp]]
   * [[within MPI environment|Cifar10 explicit parameter server with MPI]]
 
+We will try to add different protocols to the scheme below and make it more configurable so it is possible to use it to simulate explicit parameter server. In words, this scheme is already obsolete.
+
 #### All reduce approach with implicit parameter server
 The all reduce approach tries to utilize the bandwidth more effectively. In the explicit parameter server approach, the clients are competing for server bandwidth, what will be a bottleneck in the end. With all reduce approach, gradients are accumulated and weights are broadcast by a structure of the tree, what will more effectively use the network resources. Specifically each internal node of the tree will only transmit data 3 times and will receive data 3 times (weights and gradients will be data of the same size). This should scale above 16 nodes.
 
