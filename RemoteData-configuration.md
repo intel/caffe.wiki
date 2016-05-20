@@ -95,3 +95,7 @@ There are two cache policies to configure in Remote Data Layer. The default one 
 
 Important property to set with this policy is `cache_size`. The remote data layer will download `cache_size` batches of data prior to training. All of the points of data in the cache will be randomized to produce totally new batch each iteration. You should set this to value, that in all nodes will cover total training data.
 I.e. if you have `N` images in training data set. You would like to use `K` nodes to train, each configured to process batch of size `B`. The `cache_size` should be set so `K * B * cache_size >= N`. If it is equal, than the training set is split into `K` disjoint sets for each of the `K` nodes. Other cases are a bit random and depend on actual values of the above constants.
+
+You set cache policy by adding line to remote_data_param:
+
+> policy: USE_CACHE_WHEN_FULL
