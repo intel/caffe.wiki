@@ -47,4 +47,25 @@ We set learning rate to bigger value to use less iterations. This offsets the bi
 
 #### With Remote Data Layer
 
+See first the [[tutorial with cifar10|RemoteData configuration]].
+
+We need to change the data layer to remote data layer:
+
+> layer { <br> 
+> &nbsp; &nbsp;  name: "cifar" <br> 
+> &nbsp; &nbsp;  type: "RemoteData" <br> 
+> &nbsp; &nbsp;  top: "data"  <br> 
+> &nbsp; &nbsp;  top: "label" <br>
+> &nbsp; &nbsp;  include { <br> 
+> &nbsp; &nbsp; &nbsp; &nbsp; phase: TRAIN <br>
+> &nbsp; &nbsp; } <br>
+> &nbsp; &nbsp;  remote_data_param { <br>
+> &nbsp; &nbsp; &nbsp; &nbsp; address: "tcp://127.0.0.1:8888" <br>
+> &nbsp; &nbsp; &nbsp; &nbsp; cache_size: 1252 <br> 
+> &nbsp; &nbsp; &nbsp; &nbsp; policy: USE_CACHE_WHEN_FULL <br> 
+> &nbsp; &nbsp;  } <br>
+> }
+
+Cache size is set so it covers whole imagenet training data set with policy to cache before training starts.
+Except for starting data server on interface as in address, everything else is exactly the same as above.
 
