@@ -63,11 +63,32 @@ Now we have to change original proto configuration of the network. We need to re
 > &nbsp; &nbsp;  } <br>
 > }
 
+This has to replace the original data layer you have in your network model. There are couple differences. First you need to define type as "RemoteData" and define its own configuration with remote_data_param field.
+
+In the remote_data_param field there is one the most important property to set: 'address'. This is the address of the data server. Since we are running our training locally, this is set to loopback address (127.0.0.1) with port (after ':'), that was set in data server configuration ('listen_address').
+
+The cache size in here is set to one. It basically means, that when training process calculates some iteration on previously downloaded data, it will download the next batch of data in the background. You can set cache_size to 0 for more deterministic behavior, but setting it above 1 makes little sense, unless you have unreliable network, what probably will cause training to be very slow.
+
+***
+
+Note that with remote data layer configured as above, during set up of topology, it will download single batch, which will be used to decide the dimensions of the output of the data layer and consecutively dimensions of input/outputs of all layers. You can define the dimensions by hand in remote data layer, so this extra downloaded batch is not needed. I.e. adding lines like this:
+
+> shape { <br>
+> &nbsp; &nbsp; dim: 25 <br>
+> &nbsp; &nbsp; dim: 3 <br>
+> &nbsp; &nbsp; dim: 32 <br>
+> &nbsp; &nbsp; dim: 32 <br>
+> } <br>
+> shape { <br>
+> &nbsp; &nbsp; dim: 25 <br>
+> } <br>
+
+If you want to set this, it is probably good idea to copy the dimensions from execution, where it is not set. Wrong setup of the dimensions is undefined behavior and probably will crash.
+
+***
+
+With data layer set as above, you can continue running your cifar example as in previous tutorials. The difference will be, that now each node will calculate the gradients on different data, which will finally make the total batch correct for training. Note that we changed the batch size to 25, with 4 nodes it would make effective total batch size equal to 100. This was changed so the setup would be mathematically equal to training with of single node with batch size 100. However in real life situation it is advised to experiment with big total batch sizes and learning rate. Basically this approach scales better with bigger batch size. Increasing batch size without changing learning rate doesn't help at all, so some tweaking is needed.
+
 ### Cache policy
 
-
-***
-
-***
-
-***
+There are two cache policies to configure in Remote Data Layer. The default one is PULL_CONTINOUSLY policy
