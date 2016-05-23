@@ -4,7 +4,7 @@ What we did with cifar10 example, we want use to train Googlenet. The used appro
 
 You can use prepared file with list of all hosts you want to use for training with mpi like this: `mpirun --hostfile path/to/host/file ...`
 
-From now on it is assumed, that all nodes are exactly the same. Things to be expected different will be explicitly stated.
+**From now on it is assumed, that all nodes are exactly the same. Things to be expected different will be explicitly stated.**
 
 #### With Image Data Layer
 
