@@ -2,6 +2,8 @@
 
 The example here is for educational purpose, so we will try to run it on a single machine, spawning multiple processes communicating with each other.
 
+Please try some mpi tutorials before proceeding, i.e. [[here|http://mpitutorial.com/tutorials/mpi-hello-world/]].
+
 The basic scenario works like this:
 
 `mpirun -host localhost -n N /path/to/built/tools/caffe train --solver=/path/to/proto --param_server=mpi`
