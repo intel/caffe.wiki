@@ -34,16 +34,16 @@ First let configure image data layer in train_val proto configuration (i.e. mode
 
 We change type of data layer and we replace `data_param` with `image_data_param`. The `"data/ilsvrc12/train.txt"` will contain list of all images used for training together with class id. The `shuffle` parameter makes so each node shuffles the images from full training set. Because each node has its own unique randomizing seed, the images in total batch will be random. It may happen, that there will be duplicated image, but since training set is huge, the chance is low and we can assume it won't matter during training. In this case, batch size is set to `512`. We would like to train the googlenet with total batch size of 1024 and learning rate equal to 0.08. We want to set batch of individual node to value `B/K`, where `B` is expected total batch size (1024 here) and `K` is number of nodes we want to train with. Here we assume 2 nodes.
 
-All we have to do now, is to run training:
-
-`mpirun --hostfile path/to/host/file -n 2 build/tools/caffe train --solver=models/bvlc_googlenet/quick_solver.prototxt --param_server=mpi`
-
 The solver definition in `models/bvlc_googlenet/quick_solver.prototxt` should have update learning rate and maximum iteration:
 
 > base_lr: 0.08 <br>
 > max_iter: 100000 <br>
 
 We set learning rate to bigger value to use less iterations. This offsets the bigger batch size. We assume to run it for about 80 epochs, so we update iterations to run accordingly (max_iter).
+
+All we have to do now, is to run training:
+
+`mpirun --hostfile path/to/host/file -n 2 build/tools/caffe train --solver=models/bvlc_googlenet/quick_solver.prototxt --param_server=mpi`
 
 #### With Remote Data Layer
 
