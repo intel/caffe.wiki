@@ -2,7 +2,7 @@
 
 What we did with cifar10 example, we want use to train Googlenet. The used approach is the implicit parameter server all reduce in tree structure approach (see [[here|Cifar10 all reduce example]]).
 
-You can use prepared file with list of all hosts you want to use for training with mpi like this: `mpirun --hostfile path/to/host/file ...`
+You can use prepared file with list of all hosts you want to use for training with mpi like this: `mpirun --hostfile path/to/host/file ...`. See mpi tutorials for details, i.e. [[here|http://mpitutorial.com/tutorials/mpi-hello-world/]].
 
 **From now on it is assumed, that all nodes are exactly the same. Things to be expected different will be explicitly stated.**
 
