@@ -7,6 +7,8 @@ You should try the single example first. See tutorial on official Caffe webpage:
 You can use prepared file with list of all hosts you want to use for training with mpi like this: `mpirun --hostfile path/to/host/file ...`. See mpi tutorials for details, i.e. [[here|http://mpitutorial.com/tutorials/mpi-hello-world/]].
 
 **From now on it is assumed, that all nodes are exactly the same. Things to be expected different will be explicitly stated.**
+For more details how to run mpi, see mpi tutorial, i.e. http://mpitutorial.com/tutorials/mpi-hello-world/.
+By default it uses ssh for internode communication, which means you should configure ssh-keys to connect without passwords: i.e. [[here|http://www.cyberciti.biz/faq/how-to-set-up-ssh-keys-on-linux-unix/]]
 
 #### With Image Data Layer
 
