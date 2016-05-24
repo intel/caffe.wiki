@@ -8,7 +8,7 @@ You can use prepared file with list of all hosts you want to use for training wi
 
 #### With Image Data Layer
 
-First let configure image data layer. We need to replace default data layer in googlenet model:
+First let configure image data layer in train_val proto configuration (i.e. models/bvlc_googlenet/train_val.prototxt). We need to replace default data layer in googlenet model:
 
 > layer { <br>
 > name: "data" <br>
