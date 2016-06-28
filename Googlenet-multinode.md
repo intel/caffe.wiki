@@ -22,13 +22,6 @@ First let configure image data layer in train_val proto configuration (i.e. mode
 > include { <br>
 > &nbsp; &nbsp; phase: TRAIN <br>
 > } <br>
->  transform_param { <br>
->  &nbsp; &nbsp; mirror: true <br>
->  &nbsp; &nbsp; mean_value: 104 <br>
->  &nbsp; &nbsp; mean_value: 117 <br>
->  &nbsp; &nbsp; mean_value: 123 <br>
->  &nbsp; &nbsp; crop_size: 224 <br>
->  } <br>
 >  image_data_param { <br>
 >  &nbsp; &nbsp; source: "data/ilsvrc12/train.txt" <br>
 >  &nbsp; &nbsp; batch_size: 512 <br>
@@ -62,6 +55,13 @@ We need to change the data layer to remote data layer:
 > &nbsp; &nbsp;  top: "label" <br>
 > &nbsp; &nbsp;  include { <br> 
 > &nbsp; &nbsp; &nbsp; &nbsp; phase: TRAIN <br>
+> &nbsp; &nbsp; } <br>
+> &nbsp; &nbsp; transform_param { <br>
+> &nbsp; &nbsp; &nbsp; &nbsp; mirror: true <br>
+> &nbsp; &nbsp; &nbsp; &nbsp; mean_value: 104 <br>
+> &nbsp; &nbsp; &nbsp; &nbsp; mean_value: 117 <br>
+> &nbsp; &nbsp; &nbsp; &nbsp; mean_value: 123 <br>
+> &nbsp; &nbsp; &nbsp; &nbsp; crop_size: 224 <br>
 > &nbsp; &nbsp; } <br>
 > &nbsp; &nbsp;  remote_data_param { <br>
 > &nbsp; &nbsp; &nbsp; &nbsp; address: "tcp://127.0.0.1:8888" <br>
