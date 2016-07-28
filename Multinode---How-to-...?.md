@@ -6,7 +6,7 @@ There are two basic approaches at distributed neural networks training: data par
 
 Before proceeding to training examples, see tutorial on how to [[build IntelCaffe with MPI support|Building with MPI support]].
 
-Take a look at the specific how to. Please try cifar examples with multinode running on single machine and then proceed to Googlenet topology.
+Take a look at the specific 'how to' section. Please try cifar examples with multinode running on single machine and then proceed to Googlenet topology.
 
 [[Training cifar10 examples using multiple processes on a single machine|Cifar10 multinode]]
 
