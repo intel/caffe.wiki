@@ -10,6 +10,6 @@ Take a look at the specific how to. Please try cifar examples with multinode run
 
 [[Training cifar10 examples using multiple processes on a single machine|Cifar10 multinode]]
 
-After getting familiar with cifar on single machine, dive into how to run Googlenet on multiple machines.
+After getting familiar with cifar10 on single machine, dive into how to run GoogleNet on multiple machines.
 
 [[Training googlenet multinode|Googlenet multinode]]
