@@ -31,8 +31,8 @@ That should be it. When running with CPU, it is recommended to use MKL blas for 
 
 ### Using make
 
-The prepared make build system uses single file configuration (Makefile.config - example is in Makefile.config.example). All you need to do is to add or uncomment two lines:
+The prepared make build system uses single file configuration (Makefile.config - example is in Makefile.config.example). All you need to do is to uncomment two lines:
 * `USE_MPI := 1`
-* `CXX := mpicxx` or `CXX := /usr/bin/mpicxx` (you need to know the proper compiler).
+* `CXX := /usr/bin/mpicxx` (you need to know the proper compiler) or change to `CXX := mpicxx` and set Intel compiler with `compilervars.sh intel64` script (e.g. `source /opt/intel/compilers_and_libraries/linux/bin/compilervars.sh intel64`)
 
 Everything by default is built in `build` directory.
