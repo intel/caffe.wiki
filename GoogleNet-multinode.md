@@ -1,18 +1,18 @@
-## How to use distributed training with Googlenet?
+## How to use distributed training with GoogleNet?
 
-What we did with cifar10 example, we want use to train Googlenet. The used approach is the implicit parameter server all reduce in tree structure approach (see [[here|Cifar10 all reduce example]]).
+What we did with cifar10 example, we want use to train GoogleNet. The used approach is the implicit parameter server all reduce in tree structure approach (see [[here|Cifar10 all reduce example]]).
 
 You should try the single example first. See tutorial on official Caffe webpage: http://caffe.berkeleyvision.org/gathered/examples/imagenet.html.
 
-You can use prepared file with list of all hosts you want to use for training with mpi like this: `mpirun --hostfile path/to/host/file ...`. See mpi tutorials for details, i.e. [[here|http://mpitutorial.com/tutorials/mpi-hello-world/]].
+You can use prepared file with list of all hosts you want to use for training with MPI like this: `mpirun --hostfile path/to/host/file ...`. See MPI tutorials for details, i.e. [[here|http://mpitutorial.com/tutorials/mpi-hello-world/]].
 
 **From now on it is assumed, that all nodes are exactly the same. Things to be expected different will be explicitly stated.**
-For more details how to run mpi, see mpi tutorial, i.e. http://mpitutorial.com/tutorials/mpi-hello-world/.
+For more details how to run MPI, see MPI tutorial, i.e. http://mpitutorial.com/tutorials/mpi-hello-world/.
 By default it uses ssh for internode communication, which means you should configure ssh-keys to connect without passwords: i.e. [[here|http://www.cyberciti.biz/faq/how-to-set-up-ssh-keys-on-linux-unix/]]
 
 #### With Image Data Layer
 
-First let configure image data layer in train_val proto configuration (i.e. models/bvlc_googlenet/train_val.prototxt). We need to replace default data layer in googlenet model:
+First let configure image data layer in `train_val` proto configuration (i.e. `models/bvlc_googlenet/train_val.prototxt`). We need to replace default data layer in GoogleNet model:
 
 > layer { <br>
 > name: "data" <br>
@@ -29,7 +29,7 @@ First let configure image data layer in train_val proto configuration (i.e. mode
 >  } <br>
 > }
 
-We change type of data layer and we replace `data_param` with `image_data_param`. The `"data/ilsvrc12/train.txt"` will contain list of all images used for training together with class id. The `shuffle` parameter makes so each node shuffles the images from full training set. Because each node has its own unique randomizing seed, the images in total batch will be random. It may happen, that there will be duplicated image, but since training set is huge, the chance is low and we can assume it won't matter during training. In this case, batch size is set to `512`. We would like to train the googlenet with total batch size of 1024 and learning rate equal to 0.08. We want to set batch of individual node to value `B/K`, where `B` is expected total batch size (1024 here) and `K` is number of nodes we want to train with. Here we assume 2 nodes.
+We change type of data layer and we replace `data_param` with `image_data_param`. The `"data/ilsvrc12/train.txt"` will contain list of all images used for training together with class id. The `shuffle` parameter makes so each node shuffles the images from full training set. Because each node has its own unique randomizing seed, the images in total batch will be random. It may happen, that there will be duplicated image, but since training set is huge, the chance is low and we can assume it won't matter during training. In this case, batch size is set to `512`. We would like to train the GoogleNet with total batch size of 1024 and learning rate equal to 0.08. We want to set batch of individual node to value `B/K`, where `B` is expected total batch size (1024 here) and `K` is number of nodes we want to train with. Here we assume 2 nodes.
 
 The solver definition in `models/bvlc_googlenet/quick_solver.prototxt` should have update learning rate and maximum iteration:
 
@@ -40,7 +40,7 @@ We set learning rate to bigger value to use less iterations. This offsets the bi
 
 All we have to do now, is to run training:
 
-`mpirun --hostfile path/to/host/file -n 2 build/tools/caffe train --solver=models/bvlc_googlenet/quick_solver.prototxt --param_server=mpi`
+`mpirun --hostfile path/to/hostfile -n 2 ./build/tools/caffe train --solver=models/bvlc_googlenet/quick_solver.prototxt --param_server=mpi`
 
 #### With Remote Data Layer
 
@@ -70,6 +70,5 @@ We need to change the data layer to remote data layer:
 > &nbsp; &nbsp;  } <br>
 > }
 
-Cache size is set so it covers whole imagenet training data set with policy to cache before training starts.
+Cache size is set so it covers whole ImageNet training data set with policy to cache before training starts.
 Except for starting data server on interface as in address, everything else is exactly the same as above.
-
