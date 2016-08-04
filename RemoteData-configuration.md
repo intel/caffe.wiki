@@ -6,13 +6,13 @@ This is continuation of [[cifar10 tutorials|Cifar10 multinode]]. Any approach ca
 
 This is provider of the data. It requires proto configuration as well for configuring a data layer, which we'll be used to access data in some format (lmdb, leveldb, image, memory, or chained remote data). The general scheme is, that you have data available on a single node, where you configure data server and each training node will get its data from the server.
 
-At the moment only tcp protocol is supported for communication between data server and training nodes.
+At the moment only TCP protocol is supported for communication between data server and training nodes.
 
 Data server is executed in similar manner as training node using caffe tool:
 
-` /path/to/built/tools/caffe data_server --solver=/path/to/data/solver/proto --listen_address=tcp://*:8888 `
+`/path/to/built/tools/caffe data_server --solver=/path/to/data/solver/proto --listen_address=tcp://*:8888 `
 
-Ok, let's see what it does. ** /path/to/built/tools/caffe data_server ** runs a caffe tool mode of data server. Can't mistake this for anything else. The flag ** --solver=/path/to/data/solver/proto ** provides path to solver.prototxt configuration file, although in contrast to train configuration it doesn't need much.
+Let's see what it does. Command `/path/to/built/tools/caffe data_server` runs a caffe tool in data server mode. Can't mistake this for anything else. The flag `--solver=/path/to/data/solver/proto` provides path to solver.prototxt configuration file, although in contrast to train configuration it doesn't need much.
 
 The data_server_solver.prototxt can only have a single line:
 
@@ -39,11 +39,11 @@ The path to net configuration. Net configuration doesn't need much as well.
 > &nbsp; &nbsp;  } <br>
 > }
 
-If you have created ** examples/cifar10/cifar10_full_solver_data_server.prototxt ** and ** examples/cifar10/cifar10_full_train_test_data_server.prototxt ** as above, than you can start data server this way:
+If you have created `examples/cifar10/cifar10_full_solver_data_server.prototxt` and `examples/cifar10/cifar10_full_train_test_data_server.prototxt` as above, than you can start data server this way:
 
-` build/tools/caffe data_server --solver=examples/cifar10/cifar10_full_solver_data_server.prototxt --listen_address=tcp://*:8888 `
+`build/tools/caffe data_server --solver=examples/cifar10/cifar10_full_solver_data_server.prototxt --listen_address=tcp://*:8888`
 
-The data server will listen on some local interface on tcp port number 8888. This is important for configuring remote data layer.
+The data server will listen on some local interface on TCP port number 8888. This is important for configuring remote data layer.
 
 ### Remote data layer
 
@@ -63,9 +63,9 @@ Now we have to change original proto configuration of the network. We need to re
 > &nbsp; &nbsp;  } <br>
 > }
 
-This has to replace the original data layer you have in your network model. There are couple differences. First you need to define type as "RemoteData" and define its own configuration with remote_data_param field.
+This has to replace the original data layer you have in your network model. There are couple differences. First you need to define type as `RemoteData` and define its own configuration with `remote_data_param` field.
 
-In the remote_data_param field there is one the most important property to set: 'address'. This is the address of the data server. Since we are running our training locally, this is set to loopback address (127.0.0.1) with port (after ':'), that was set in data server configuration ('listen_address').
+In the `remote_data_param` field there is one the most important property to set: `address`. This is the address of the data server. Since we are running our training locally, this is set to loopback address (127.0.0.1) with port (after ':'), that was set in data server configuration (`listen_address`).
 
 The cache size in here is set to one. It basically means, that when training process calculates some iteration on previously downloaded data, it will download the next batch of data in the background. You can set cache_size to 0 for more deterministic behavior, but setting it above 1 makes little sense, unless you have unreliable network, what probably will cause training to be very slow.
 
