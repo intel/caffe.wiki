@@ -1,0 +1,41 @@
+## Multinode quickstart guide
+
+### Introduction
+This quickstart guide provides a basic introduction to the Intel Caffe multinode and includes installation and training process. This is a great starting point if you are brand new to the our framework.
+This guide describe configuration for our mini 4 nodes cluster on Linux CentOS 7.2 64-bit, CPU only.
+
+### System installation
+Of course, first you will need a fresh installation of the CentOS 7.2. It can be downloaded free of charge from the website https://www.centos.org/download. You can use Minimal ISO. You should install this system on 4 nodes. After all, on each node update and install the latest version of installed packages and security updates with command `yum update && yum upgrade`.
+
+**Important:** You can also run the below command which will not prompt for the packages update and you do not need to type ‘y‘ for accepting the changes. However it is always a good idea to review the changes which is going to take place on the sever specially in production. Hence using the below command may automate the update and upgrade for you but it is not recommended `yum -y update && yum -y upgrade`.
+
+### Prepare system
+Before installing Intel Caffe, you must install the necessary prerequisites for your operating system. This will prepare your system for the installation:
+* Install on each node:
+ * Extra Packages for Enterprise Linux repository with command `yum install epel-release; yum clean all`
+ * Development tools `yum groupinstall "Development Tools"`
+* Select any node as your control machine (e.g. 192.161.32.1).
+* Install Ansible software for configuring and managing computers on your control machine `yum install ansible`
+* Configure Ansible Inventory for our computers, add on control machine section `multinode` in `/etc/ansible/hosts` file (e.g. IP address 192.161.32.2 - 192.161.32.4):
+
+> [ourcluster]<br>
+> 192.161.32.[2:4]
+
+* Install helper tools (not required) `ansible ourcluster -m shell -a 'yum install mc cpuinfo htop tmux screen iftop iperf vim ccache cgdb wget'`
+* Install required libraries `ansible ourcluster -m shell -a 'yum -y install python-devel boost boost-devel cmake numpy numpy-devel gflags gflags-devel glog glog-devel protobuf protobuf-devel hdf5 hdf5-devel lmdb lmdb-devel leveldb leveldb-devel snappy-devel opencv opencv-devel'`
+* Download and install Intel® MPI Library which is available as a [stand-alone product](https://software.intel.com/en-us/intel-mpi-library) and as part of the [Intel® Cluster Studio XE](https://software.intel.com/en-us/intel-parallel-studio-xe).
+
+### Build Intel Caffe
+Steps to build it:
+* Download `git clone https://github.com/intelcaffe/caffe.git intelcaffe`
+* Set up MPI environment with `mpivars.sh intel64` script (e.g. `source /opt/intel/impi/5.0.3.048/bin64/mpivars.sh intel64`)
+* Change directory to intelcaffe: `cd intelcaffe`
+* Create build directory: `mkdir build`
+* Change directory to build: `cd build`
+* Run CMake command: `CXX=mpicxx cmake .. -DBLAS=mkl -DUSE_MPI=1 -DCPU_ONLY=1`
+* Go up: `cd ..`
+* Build with make: `make -C build -j` (everything is built in `build` directory).
+* Use Ansible to make synchronizing `intelcaffe` directories on the remote hosts with command `ansible ourcluster -m synchronize -a "src=~/intelcaffe/ dest=~/intelcaffe/"`
+
+### Running multinode training
+To be done...
