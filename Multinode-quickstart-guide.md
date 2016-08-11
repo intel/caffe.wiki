@@ -39,4 +39,59 @@ Steps to build it:
 * Use Ansible to make synchronizing `intelcaffe` directories on the remote hosts with command `ansible ourcluster -m synchronize -a "src=~/intelcaffe/ dest=~/intelcaffe/"`
 
 ### Running multinode training
-To be done...
+Before you can run training you have to prepare training data.
+We assume that you already have downloaded the ImageNet training data and validation data, and they are stored on your each node like `/home/data/imagenet/train` and `/home/data/imagenet/val`, see [Data preparation](http://caffe.berkeleyvision.org/gathered/examples/imagenet.html) for details. You can also use your own data image set.
+Next step is create machine file specification `~/mpd.hosts` for controlling process placement with the MPI:
+> 192.161.32.1<br>
+> 192.161.32.2<br>
+> 192.161.32.3<br>
+> 192.161.32.4<br>
+
+Update your model file `~/intelcaffe/models/bvlc_googlenet/train_val_client.prototxt`:
+
+> name: "GoogleNet"<br>
+> layer {<br>
+>   name: "data"<br>
+>   type: "ImageData"<br>
+>   top: "data"<br>
+>   top: "label"<br>
+>   include {<br>
+>     phase: TRAIN<br>
+>   }<br>
+>   transform_param {<br>
+>     mirror: true<br>
+>     crop_size: 224<br>
+>     mean_value: 104<br>
+>     mean_value: 117<br>
+>     mean_value: 123<br>
+>   }<br>
+>   image_data_param {<br>
+>     source: "/home/data/train.txt"<br>
+>     batch_size: 256<br>
+>     shuffle: true<br>
+>   }<br>
+> }<br>
+> layer {<br>
+>   name: "data"<br>
+>   type: "ImageData"<br>
+>   top: "data"<br>
+>   top: "label"<br>
+>   include {<br>
+>     phase: TEST<br>
+>   }<br>
+>   transform_param {<br>
+>     crop_size: 224<br>
+>     mean_value: 104<br>
+>     mean_value: 117<br>
+>     mean_value: 123<br>
+>   }<br>
+>   image_data_param {<br>
+>     source: "/home/data/val.txt"<br>
+>     batch_size: 50<br>
+>     new_width: 256<br>
+>     new_height: 256<br>
+>   }<br>
+> }<br>
+
+Change your directory to `intelcaffe` and start the train process with the following command:
+`mpirun -n 4 -ppn 1 -machinefile ~/mpd.hosts ./build/tools/caffe train --solver=models/bvlc_googlenet/solver_client.prototxt -param_server=mpi 2>&1 | tee ~/multinode_train.out`
