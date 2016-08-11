@@ -15,8 +15,9 @@ Before installing Intel Caffe, you must install the necessary prerequisites for 
  * Extra Packages for Enterprise Linux repository with command `yum install epel-release; yum clean all`
  * Development tools `yum groupinstall "Development Tools"`
 * Select any node as your control machine (e.g. 192.161.32.1).
+* Your machines are gonna be talking over the network via SSH so you must be able to login to other machines without password. We generate RSA keys on control machine and copy them to other machines with commands `ssh-keygen -t rsa`, and copy public key to client machines with commands `ssh-copy-id -i ~/.ssh/id_rsa.pub 192.161.32.2`, `ssh-copy-id -i ~/.ssh/id_rsa.pub 192.161.32.3`, etc. Now you can be able to login to other machines without any password prompt e.g. `ssh 192.161.32.2`.
 * Install Ansible software for configuring and managing computers on your control machine `yum install ansible`
-* Configure Ansible Inventory for our computers, add on control machine section `multinode` in `/etc/ansible/hosts` file (e.g. IP address 192.161.32.2 - 192.161.32.4):
+* Configure Ansible Inventory for client machines, add on control machine section `multinode` in `/etc/ansible/hosts` file (e.g. IP address 192.161.32.2 - 192.161.32.4):
 
 > [ourcluster]<br>
 > 192.161.32.[2:4]
