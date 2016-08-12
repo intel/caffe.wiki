@@ -2,7 +2,7 @@
 
 ### Introduction
 This quickstart guide provides a basic introduction to the Intel Caffe multinode and includes installation and training process. This is a great starting point if you are brand new to the our framework.
-This guide describe configuration for our mini 4 nodes cluster (192.161.32.1 - 192.161.32.4) on Linux CentOS 7.2 64-bit, CPU only.
+This guide describe configuration for our mini 4 nodes cluster (e.g. 192.161.32.1 - 192.161.32.4) on Linux CentOS 7.2 64-bit, CPU only.
 
 ### System installation
 Of course, first you will need a fresh installation of the CentOS 7.2. It can be downloaded free of charge from the website https://www.centos.org/download. You can use Minimal ISO. You should install this system on 4 nodes. After all, on each node update and install the latest version of installed packages and security updates with command `yum update && yum upgrade`.
