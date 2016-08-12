@@ -2,7 +2,7 @@
 
 ### Introduction
 This quickstart guide provides a basic introduction to the Intel Caffe multinode and includes installation and training process. This is a great starting point if you are brand new to the our framework.
-This guide describe configuration for our mini 4 nodes cluster on Linux CentOS 7.2 64-bit, CPU only.
+This guide describe configuration for our mini 4 nodes cluster (192.161.32.1 - 192.161.32.4) on Linux CentOS 7.2 64-bit, CPU only.
 
 ### System installation
 Of course, first you will need a fresh installation of the CentOS 7.2. It can be downloaded free of charge from the website https://www.centos.org/download. You can use Minimal ISO. You should install this system on 4 nodes. After all, on each node update and install the latest version of installed packages and security updates with command `yum update && yum upgrade`.
@@ -25,6 +25,8 @@ Before installing Intel Caffe, you must install the necessary prerequisites for 
 * Install helper tools (not required) `ansible ourcluster -m shell -a 'yum install mc cpuinfo htop tmux screen iftop iperf vim ccache cgdb wget'`
 * Install required libraries `ansible ourcluster -m shell -a 'yum -y install python-devel boost boost-devel cmake numpy numpy-devel gflags gflags-devel glog glog-devel protobuf protobuf-devel hdf5 hdf5-devel lmdb lmdb-devel leveldb leveldb-devel snappy-devel opencv opencv-devel'`
 * Download and install Intel® MPI Library which is available as a [stand-alone product](https://software.intel.com/en-us/intel-mpi-library) and as part of the [Intel® Cluster Studio XE](https://software.intel.com/en-us/intel-parallel-studio-xe).
+* It is recommended (but not secure) in this tutorial to turn off the firewall on each node with the following command: `ansible ourcluster -m shell -a 'systemctl stop firewalld.service'`.
+For more information, please visit [Firewalls and MPI](https://software.intel.com/en-us/articles/firewalls-and-mpi)
 
 ### Build Intel Caffe
 Steps to build it:
@@ -40,7 +42,7 @@ Steps to build it:
 
 ### Running multinode training
 Before you can run training you have to prepare training data.
-We assume that you already have downloaded the ImageNet training data and validation data, and they are stored on your each node like `/home/data/imagenet/train` and `/home/data/imagenet/val`, see [Data preparation](http://caffe.berkeleyvision.org/gathered/examples/imagenet.html) for details. You can also use your own data image set.
+We assume that you already have downloaded the ImageNet training data and validation data, and they are stored on your each node like `/home/data/imagenet/train` for training set and `/home/data/imagenet/val` for validation set, see [Data preparation](http://caffe.berkeleyvision.org/gathered/examples/imagenet.html) for details. You can also use your own data image set.
 Next step is create machine file specification `~/mpd.hosts` for controlling process placement with the MPI:
 > 192.161.32.1<br>
 > 192.161.32.2<br>
@@ -51,53 +53,57 @@ Update your model file `~/intelcaffe/models/bvlc_googlenet/train_val_client.prot
 
 > name: "GoogleNet"<br>
 > layer {<br>
->   name: "data"<br>
->   type: "ImageData"<br>
->   top: "data"<br>
->   top: "label"<br>
->   include {<br>
->     phase: TRAIN<br>
->   }<br>
->   transform_param {<br>
->     mirror: true<br>
->     crop_size: 224<br>
->     mean_value: 104<br>
->     mean_value: 117<br>
->     mean_value: 123<br>
+>   &nbsp;&nbsp;name: "data"<br>
+>   &nbsp;&nbsp;type: "ImageData"<br>
+>   &nbsp;&nbsp;top: "data"<br>
+>   &nbsp;&nbsp;top: "label"<br>
+>   &nbsp;&nbsp;include {<br>
+>   &nbsp;&nbsp;&nbsp;&nbsp;phase: TRAIN<br>
+>   &nbsp;&nbsp;}<br>
+>   &nbsp;&nbsp;transform_param {<br>
+>   &nbsp;&nbsp;mirror: true<br>
+>   &nbsp;&nbsp;crop_size: 224<br>
+>   &nbsp;&nbsp;mean_value: 104<br>
+>   &nbsp;&nbsp;mean_value: 117<br>
+>   &nbsp;&nbsp;mean_value: 123<br>
 >   }<br>
 >   image_data_param {<br>
->     source: "/home/data/train.txt"<br>
->     batch_size: 256<br>
->     shuffle: true<br>
+>   &nbsp;&nbsp;source: "/home/data/train.txt"<br>
+>   &nbsp;&nbsp;batch_size: 256<br>
+>   &nbsp;&nbsp;shuffle: true<br>
 >   }<br>
 > }<br>
 > layer {<br>
->   name: "data"<br>
->   type: "ImageData"<br>
->   top: "data"<br>
->   top: "label"<br>
->   include {<br>
->     phase: TEST<br>
+> &nbsp;&nbsp;name: "data"<br>
+> &nbsp;&nbsp;type: "ImageData"<br>
+> &nbsp;&nbsp;top: "data"<br>
+> &nbsp;&nbsp;top: "label"<br>
+> &nbsp;&nbsp;include {<br>
+> &nbsp;&nbsp;&nbsp;&nbsp;phase: TEST<br>
 >   }<br>
 >   transform_param {<br>
->     crop_size: 224<br>
->     mean_value: 104<br>
->     mean_value: 117<br>
->     mean_value: 123<br>
+>   &nbsp;&nbsp;crop_size: 224<br>
+>   &nbsp;&nbsp;mean_value: 104<br>
+>   &nbsp;&nbsp;mean_value: 117<br>
+>   &nbsp;&nbsp;mean_value: 123<br>
 >   }<br>
 >   image_data_param {<br>
->     source: "/home/data/val.txt"<br>
->     batch_size: 50<br>
->     new_width: 256<br>
->     new_height: 256<br>
+>   &nbsp;&nbsp;source: "/home/data/val.txt"<br>
+>   &nbsp;&nbsp;batch_size: 50<br>
+>   &nbsp;&nbsp;new_width: 256<br>
+>   &nbsp;&nbsp;new_height: 256<br>
 >   }<br>
 > }<br>
 
-Change your directory to `intelcaffe` and start the train process with the following command:
+Change your directory to `intelcaffe` and start the train process with the following command:<br>
 `mpirun -n 4 -ppn 1 -machinefile ~/mpd.hosts ./build/tools/caffe train --solver=models/bvlc_googlenet/solver_client.prototxt -param_server=mpi 2>&1 | tee ~/intelcaffe/multinode_train.out`
 
-Training process will be written to `multinode_train.out` file.
-After all, change your directory to `intelcaffe`, and check your results with the following command:
+Log for training process will be written to `multinode_train.out` file. For every 10000 iterations, Intel Caffe will take a snapshot of the current status.
+After all, change your directory to `intelcaffe`, and check your results with the following command:<br>
 `./build/tools/caffe test --model=models/bvlc_googlenet/train_val_client.prototxt --weights=multinode_googlenet_91k_iter_91000.caffemodel --iterations=1000`
 
 Read loss3/top-1 and loss3/top-5 (e.g. loss3/top-1 = 0.69, loss3/top-5 = 0.886)
+
+For more information about `caffe test` visit [Caffe interfaces website](http://caffe.berkeleyvision.org/tutorial/interfaces.html) website.
+
+For more information, about Intel Caffe multinode please visit our Wiki [[Multinode How to ...?|Multinode---How-to-...?]]
