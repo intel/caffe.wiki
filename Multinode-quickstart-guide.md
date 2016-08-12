@@ -14,10 +14,10 @@ Before installing Intel Caffe, you must install the necessary prerequisites for 
 * Install on each node:
  * Extra Packages for Enterprise Linux repository with command `yum install epel-release; yum clean all`
  * Development tools `yum groupinstall "Development Tools"`
-* Select any node as your control machine (e.g. 192.161.32.1).
-* Your machines are gonna be talking over the network via SSH so you must be able to login to other machines without password. We generate RSA keys on control machine and copy them to other machines with commands `ssh-keygen -t rsa`, and copy public key to client machines with commands `ssh-copy-id -i ~/.ssh/id_rsa.pub 192.161.32.2`, `ssh-copy-id -i ~/.ssh/id_rsa.pub 192.161.32.3`, etc. Now you can be able to login to other machines without any password prompt e.g. `ssh 192.161.32.2`.
+* Select any node as your control machine (e.g. 192.161.32.1)
+* Your machines are gonna be talking over the network via SSH so you must be able to login to other machines without password. We generate RSA keys on control machine and copy them to other machines with commands `ssh-keygen -t rsa`, and copy public key to client machines with commands `ssh-copy-id -i ~/.ssh/id_rsa.pub 192.161.32.2`, `ssh-copy-id -i ~/.ssh/id_rsa.pub 192.161.32.3`, etc. Now you can be able to login to other machines without any password prompt e.g. `ssh 192.161.32.2`
 * Install Ansible software for configuring and managing computers on your control machine `yum install ansible`
-* Configure Ansible Inventory for client machines, add on control machine section `multinode` in `/etc/ansible/hosts` file (e.g. IP address 192.161.32.2 - 192.161.32.4):
+* Configure Ansible Inventory for client machines, add on control machine section `ourcluster` in `/etc/ansible/hosts` file (e.g. IP address 192.161.32.2 - 192.161.32.4):
 
 > [ourcluster]<br>
 > 192.161.32.[2:4]
@@ -94,4 +94,10 @@ Update your model file `~/intelcaffe/models/bvlc_googlenet/train_val_client.prot
 > }<br>
 
 Change your directory to `intelcaffe` and start the train process with the following command:
-`mpirun -n 4 -ppn 1 -machinefile ~/mpd.hosts ./build/tools/caffe train --solver=models/bvlc_googlenet/solver_client.prototxt -param_server=mpi 2>&1 | tee ~/multinode_train.out`
+`mpirun -n 4 -ppn 1 -machinefile ~/mpd.hosts ./build/tools/caffe train --solver=models/bvlc_googlenet/solver_client.prototxt -param_server=mpi 2>&1 | tee ~/intelcaffe/multinode_train.out`
+
+Training process will be written to `multinode_train.out` file.
+After all, change your directory to `intelcaffe`, and check your results with the following command:
+`./build/tools/caffe test --model=models/bvlc_googlenet/train_val_client.prototxt --weights=multinode_googlenet_91k_iter_91000.caffemodel --iterations=1000`
+
+Read loss3/top-1 and loss3/top-5 (e.g. loss3/top-1 = 0.69, loss3/top-5 = 0.886)
