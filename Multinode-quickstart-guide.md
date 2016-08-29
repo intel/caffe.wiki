@@ -30,7 +30,7 @@ For more information, please visit [Firewalls and MPI](https://software.intel.co
 
 ### Build Intel Caffe
 Steps to build it:
-* Download `git clone https://github.com/intelcaffe/caffe.git intelcaffe`
+* Download `git clone https://github.com/intel/caffe.git intelcaffe`
 * Set up MPI environment with `mpivars.sh intel64` script (e.g. `source /opt/intel/impi/5.0.3.048/bin64/mpivars.sh intel64`)
 * Change directory to intelcaffe: `cd intelcaffe`
 * Create build directory: `mkdir build`
