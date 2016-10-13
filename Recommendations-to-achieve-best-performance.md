@@ -13,7 +13,11 @@ To achieve best performance with IntelCaffe on Intel CPU please apply the follow
 * With Intel Xeon Phi™ product family - it is recommended to use Linux Centos 7.2 or newer
 * It is recommended to use newest XPPSL software for Intel Xeon Phi™ product family: [https://mic-bld.pdx.intel.com/release/external/XPPSL/] (https://mic-bld.pdx.intel.com/release/external/XPPSL/)
 * Make sure that there are no unnecesary processes during traning and scoring. IntelCaffe is using all available resources and other processes (like monitoring tools, java processes, network trafic etc.) might impact performance.
-
+* We recommend to compile Caffe with gcc 4.8.5 (or newer)
+* We recommend to compile Caffe with makefile.configuration set to:
+`CPU_ONLY := 1`
+`USE_MKL2017_AS_DEFAULT_ENGINE := 1`
+`BLAS := mkl`
 
 **Caffe / Hyper-Parameters configuration:**
 
@@ -22,4 +26,11 @@ To achieve best performance with IntelCaffe on Intel CPU please apply the follow
 * Change batchsize in prototxt files. On some configurations higher batchsize will leads to better results.
 * Current implementation uses OpenMP threads. By default the number of OpenMP threads is set to the number of CPU cores. Each one thread is bound to a single core to achieve best performance results. It is however possible to use own configuration by providing right one through OpenMP environmental variables like KMP_AFFINITY, OMP_NUM_THREADS or GOMP_CPU_AFFINITY. For Intel Xeon Phi™ product family we recommend to use OMP_NUM_THREADS = numer_of_corres-2.
 
-
+* Our multinode H-P configuration:
+base_lr: 0.06
+max_iter: 95000
+lr_policy: "poly"
+power: 0.5
+momentum: 0.9
+weight_decay: 0.0002
+solver_mode: CPU
