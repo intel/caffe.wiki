@@ -15,10 +15,11 @@ To achieve best performance with IntelCaffe on Intel CPU please apply the follow
 * Make sure that there are no unnecesary processes during traning and scoring. IntelCaffe is using all available resources and other processes (like monitoring tools, java processes, network trafic etc.) might impact performance.
 * We recommend to compile Caffe with gcc 4.8.5 (or newer)
 * We recommend to compile Caffe with makefile.configuration set to:
-`CPU_ONLY := 1`
-`USE_MKL2017_AS_DEFAULT_ENGINE := 1`
-`BLAS := mkl`
-
+```ini
+CPU_ONLY := 1
+USE_MKL2017_AS_DEFAULT_ENGINE := 1
+BLAS := mkl
+```
 **Caffe / Hyper-Parameters configuration:**
 
 * Change prototxt file with network topology to Intel MKL's optimized versions. Caffe includes optimized (for Intel MKL2017) versions of popular prototxt files. Those files have specific engines set for each layer.
@@ -27,11 +28,14 @@ To achieve best performance with IntelCaffe on Intel CPU please apply the follow
 * Current implementation uses OpenMP threads. By default the number of OpenMP threads is set to the number of CPU cores. Each one thread is bound to a single core to achieve best performance results. It is however possible to use own configuration by providing right one through OpenMP environmental variables like KMP_AFFINITY, OMP_NUM_THREADS or GOMP_CPU_AFFINITY. For Intel Xeon Phi™ product family we recommend to use OMP_NUM_THREADS = numer_of_corres-2.
 
 * Our multinode configuration for 8 nodes:
-`batch_size_per_node = 128` 
-`base_lr: 0.06`
-`max_iter: 91000`
-`lr_policy: "poly"`
-`power: 0.5`
-`momentum: 0.9`
-`weight_decay: 0.0002`
-`solver_mode: CPU`
+```ini
+batch_size_per_node = 128
+base_lr: 0.06
+max_iter: 91000
+lr_policy: "poly"
+power: 0.5
+momentum: 0.9
+weight_decay: 0.0002
+solver_mode: CPU
+```
+* The best scaling performance on multi-node can be achieved by using `2^n-1` nodes which guarantees a perfect binary-tree.
