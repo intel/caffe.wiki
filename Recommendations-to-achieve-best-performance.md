@@ -30,8 +30,8 @@ BLAS := mkl
 * Our multinode configuration for 8 nodes:
 ```ini
 batch_size_per_node = 128
-base_lr: 0.06
-max_iter: 91000
+base_lr: 0.07
+max_iter: 75000
 lr_policy: "poly"
 power: 0.5
 momentum: 0.9
