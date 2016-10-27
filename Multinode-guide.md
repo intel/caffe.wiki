@@ -237,3 +237,6 @@ When the training is finished, you can test how your network has trained with th
 Look at the bottom lines of output from the above command which contains loss3/top-1 and loss3/top-5. The values should be around `loss3/top-1 = 0.69` and `loss3/top-5 = 0.886`.
 
 For more information about `caffe test` visit Caffe interfaces website at http://caffe.berkeleyvision.org/tutorial/interfaces.html.
+
+***
+ *Other names and brands may be claimed as the property of others
