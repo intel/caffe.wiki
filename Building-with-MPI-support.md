@@ -1,6 +1,6 @@
-## Building IntelCaffe with MPI support
+## Building Intel® Distribution of Caffe* with MPI support
 
-IntelCaffe was built and tested on CentOS 7.
+Intel® Distribution of Caffe* was built and tested on CentOS 7.
 
 You need to download and install MPI implementation, you have many different implementations to choose from:
 * Intel MPI
@@ -43,3 +43,6 @@ Steps to build it:
 * Build with make: `make all -j`
 
 Everything by default is built in `build` directory.
+
+***
+ *Other names and brands may be claimed as the property of others
