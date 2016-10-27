@@ -1,11 +1,11 @@
-# Multinode CIFAR10
+# Multi-node CIFAR10
 This is a part of [Multi-node guide](Multinode-guide).  It is recommended to start from there. It is assumed that you have already completed the compilation tutorial.
 
 ## Introduction
-This tutorial explains basics behind distributed training using Intel Caffe. The cifar10 example is a good warm-up. Before you start distributed training on bigger networks, please make sure to try it. First, please complete the single node tutorial for cifar10 at http://caffe.berkeleyvision.org/gathered/examples/cifar10.html. The multi-node distributed training is an extension of the single-node capabilities therfore the knowledge of single node is necessary to understand what is going on.
+This tutorial explains basics behind distributed training using Intel® Distribution of Caffe*. The cifar10 example is a good warm-up. Before you start distributed training on bigger networks, please make sure to try it. First, please complete the single node tutorial for cifar10 at http://caffe.berkeleyvision.org/gathered/examples/cifar10.html. The multi-node distributed training is an extension of the single-node capabilities therfore the knowledge of single node is necessary to understand what is going on.
 
 ### Enabling multi-node
-To communicate with each other, nodes use MPI (Message Passing Interface). Launching Intel Caffe in the distributed training mode is as simple as adding command line option: `--param_server=mpi` when running with `mpirun` or `mpiexec`. If this option is not specified, all of the instances will use the single-node mode individually.
+To communicate with each other, nodes use MPI (Message Passing Interface). Launching Intel® Distribution of Caffe* in the distributed training mode is as simple as adding command line option: `--param_server=mpi` when running with `mpirun` or `mpiexec`. If this option is not specified, all of the instances will use the single-node mode individually.
 
 ## Training
 When you are done testing single-node, you are ready to try multi-node training on a single machine.
@@ -22,7 +22,7 @@ The basic scenario works like this:
 mpirun -host localhost -n <NUMBER_OF_PROCESSES> /path/to/built/tools/caffe train --solver=/path/to/proto --param_server=mpi
 ```
 
-The mpirun (mpiexec) executes N (-n) processes on a comma separated list of hosts (-host). The process it executes multiple times is given as arguments together with command line options (very similar like running Valgrind or GDB). Therefore, `/path/to/built/tools/caffe train --solver=/path/to/proto --param_server=mpi` will execute `<NUMBER_OF_PROCESSES>` times on a single local host. When the flag `--param_server=mpi` is passed to Intel Caffe in this form, the train function will use all available processes in MPI COMM_WORLD to train in multi-node.
+The mpirun (mpiexec) executes N (-n) processes on a comma separated list of hosts (-host). The process it executes multiple times is given as arguments together with command line options (very similar like running Valgrind or GDB). Therefore, `/path/to/built/tools/caffe train --solver=/path/to/proto --param_server=mpi` will execute `<NUMBER_OF_PROCESSES>` times on a single local host. When the flag `--param_server=mpi` is passed to Intel® Distribution of Caffe* in this form, the train function will use all available processes in MPI COMM_WORLD to train in multi-node.
 
 An example prepared in `examples/cifar10/train_full_multinode_mpi.sh` looks as follows:
 ```bash
