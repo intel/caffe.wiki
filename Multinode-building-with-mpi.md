@@ -1,9 +1,9 @@
-# Building IntelCaffe with MPI support #
+# Building Intel® Distribution of Caffe* with MPI support #
 This is a part of [Multi-node guide](Multinode-guide). It is recommended to start from there.
 
 
 ## Introduction
-IntelCaffe was built and tested on CentOS 7.
+Intel® Distribution of Caffe* was built and tested on CentOS 7.
 
 You need to download and install MPI implementation, you have many different implementations to choose from:
 * Intel MPI
@@ -16,10 +16,10 @@ When using Intel MPI, there is no Linux package available and it does not set en
 MPICH is distributed by packages system, however by default, it is not loaded in the system. You need to load it with module command (environment-modules package), i.e. like this: `module load mpi/mpich-x86_64`.
 
 ### Compilation flags
-Intel Caffe multinode introduces a new compilation flag `USE_MPI`. When using Make or CMake you need to make sure that this flag is enabled (`USE_MPI=1`). How to enable it in both build systems will be explained later. `CPU_ONLY` flag works the same as in single-node.
+Intel® Distribution of Caffe* multi-node introduces a new compilation flag `USE_MPI`. When using Make or CMake you need to make sure that this flag is enabled (`USE_MPI=1`). How to enable it in both build systems will be explained later. `CPU_ONLY` flag works the same as in single-node.
 
 ### Shared network storage
-If a shared filesystem such as Lustre (LFS) is used with an LMDB dataset, Intel Caffe might have to be compiled with `ALLOW_LMDB_NOLOCK` flag to allow concurrent access to database.
+If a shared filesystem such as Lustre (LFS) is used with an LMDB dataset, Intel® Distribution of Caffe* might have to be compiled with `ALLOW_LMDB_NOLOCK` flag to allow concurrent access to database.
 
 ## Using CMake
 
