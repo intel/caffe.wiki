@@ -1,4 +1,4 @@
-To achieve best performance with IntelCaffe on Intel CPU please apply the following recommendations:
+To achieve best performance with Intel® Distribution of Caffe* on Intel CPU please apply the following recommendations:
  
 **Hardware / BIOS configuration:**
 
@@ -6,12 +6,26 @@ To achieve best performance with IntelCaffe on Intel CPU please apply the follow
 * With Intel Xeon Phi™ product family - enter BIOS (MCDRAM section) and set MCDRAM mode as `cache`
 * Enable [Hyper-treading (HT)](https://en.wikipedia.org/wiki/Hyper-threading) on your platform - those setting can be found in BIOS (CPU section).
 * Optimize hardware in BIOS: set CPU max frequency, set 100% fan speed, check cooling system.
+* For multinode Intel Xeon Phi™ product family over Intel® Omni-Path Architecture use:
+`Processor C6 = Enabled`
+`Snoop Holdoff Count = 9`
+`Intel Turbo Boost Technology = Enabled`
+`Uncore settings: Cluster Mode: All2All`
 
 
 **Software / OS configuration:**
 
 * With Intel Xeon Phi™ product family - it is recommended to use Linux Centos 7.2 or newer
-* It is recommended to use newest XPPSL software for Intel Xeon Phi™ product family: [https://mic-bld.pdx.intel.com/release/external/XPPSL/] (https://mic-bld.pdx.intel.com/release/external/XPPSL/)
+* It is recommended to use newest XPPSL software for Intel Xeon Phi™ product family: [https://software.intel.com/en-us/articles/xeon-phi-software#downloads] (https://software.intel.com/en-us/articles/xeon-phi-software#downloads)
+* For multinode Intel Xeon Phi™ product family over Intel® Omni-Path Architecture use:
+
+irqbalance needs to be installed and configured with `--hintpolicy=exact` option
+
+CPU frequency needs to be set via intel_pstate driver:
+`echo 100 > /sys/devices/system/cpu/intel_pstate/min_perf_pct`
+`echo 0 > /sys/devices/system/cpu/intel_pstate/no_turbo`
+`cpupower frequency-set -g performance`
+
 * Make sure that there are no unnecesary processes during traning and scoring. IntelCaffe is using all available resources and other processes (like monitoring tools, java processes, network trafic etc.) might impact performance.
 * We recommend to compile Caffe with gcc 4.8.5 (or newer)
 * We recommend to compile Caffe with makefile.configuration set to:
@@ -44,3 +58,6 @@ weight_decay: 0.0002
 solver_mode: CPU
 ```
 * The best scaling performance on multi-node can be achieved by using `2^n-1` nodes which guarantees a perfect binary-tree.
+
+
+` *Other names and brands may be claimed as the property of others`
