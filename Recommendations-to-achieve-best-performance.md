@@ -24,11 +24,11 @@ Uncore settings: Cluster Mode: All2All
 irqbalance needs to be installed and configured with `--hintpolicy=exact` option
 
 CPU frequency needs to be set via intel_pstate driver:
-```echo 100 > /sys/devices/system/cpu/intel_pstate/min_perf_pct
-
+```
+echo 100 > /sys/devices/system/cpu/intel_pstate/min_perf_pct
 echo 0 > /sys/devices/system/cpu/intel_pstate/no_turbo
-
 cpupower frequency-set -g performance```
+```
 
 * Make sure that there are no unnecesary processes during traning and scoring. IntelCaffe is using all available resources and other processes (like monitoring tools, java processes, network trafic etc.) might impact performance.
 * We recommend to compile Caffe with gcc 4.8.5 (or newer)
