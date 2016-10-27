@@ -7,13 +7,12 @@ To achieve best performance with Intel® Distribution of Caffe* on Intel CPU ple
 * Enable [Hyper-treading (HT)](https://en.wikipedia.org/wiki/Hyper-threading) on your platform - those setting can be found in BIOS (CPU section).
 * Optimize hardware in BIOS: set CPU max frequency, set 100% fan speed, check cooling system.
 * For multinode Intel Xeon Phi™ product family over Intel® Omni-Path Architecture use:
-```Processor C6 = Enabled
-
+```
+Processor C6 = Enabled
 Snoop Holdoff Count = 9
-
 Intel Turbo Boost Technology = Enabled
-
-Uncore settings: Cluster Mode: All2All```
+Uncore settings: Cluster Mode: All2All
+```
 
 
 **Software / OS configuration:**
