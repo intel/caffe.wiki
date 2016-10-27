@@ -51,3 +51,6 @@ You need to specify the chosen compiler. You can also change the above line to `
  3. Build with make: `make all -j`
 
 Everything by default is built in `build` directory.
+
+***
+ *Other names and brands may be claimed as the property of others
