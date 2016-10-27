@@ -39,3 +39,6 @@ There is no need to change the solver protobuf configuration.
 This script runs four processes (one thread per process) using the same database and each of them in each iteration draws a random batch. Each node uses the same protobuf configuration, so each will retrieve the same number of images to create batch for given iteration. Data is accessed in parallel and images are randomized only if `shuffle: true` is specified in solver protobuf in `data_param` section of the data layer for the `TRAIN` phase. The gradients from all processes are accumulated on the (root) node with rank `0` and averaged. What it means, is that we calculate gradients for total batch size of `400` images (by default the configuration has batch size `100`). You can also shuffle the data yourself in a unique way or split the data into disjoint subsets.
 
 Now, you can go back to the main multi-node guide and continue or try the googlenet tutorial linked in the **practical part** of the guide.
+
+***
+ *Other names and brands may be claimed as the property of others
