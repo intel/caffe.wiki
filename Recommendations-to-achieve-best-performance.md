@@ -30,17 +30,17 @@ echo 0 > /sys/devices/system/cpu/intel_pstate/no_turbo
 cpupower frequency-set -g performance```
 ```
 
-* Make sure that there are no unnecesary processes during traning and scoring. IntelCaffe is using all available resources and other processes (like monitoring tools, java processes, network trafic etc.) might impact performance.
-* We recommend to compile Caffe with gcc 4.8.5 (or newer)
-* We recommend to compile Caffe with makefile.configuration set to:
+* Make sure that there are no unnecesary processes during traning and scoring. Intel® Distribution of Caffe* is using all available resources and other processes (like monitoring tools, java processes, network trafic etc.) might impact performance.
+* We recommend to compile Intel® Distribution of Caffe* with gcc 4.8.5 (or newer)
+* We recommend to compile Intel® Distribution of Caffe* with makefile.configuration set to:
 ```ini
 CPU_ONLY := 1
 USE_MKL2017_AS_DEFAULT_ENGINE := 1
 BLAS := mkl
 ```
-**Caffe / Hyper-Parameters configuration:**
+**Intel® Distribution of Caffe* / Hyper-Parameters configuration:**
 
-* Change prototxt file with network topology to Intel MKL's optimized versions. Caffe includes optimized (for Intel MKL2017) versions of popular prototxt files. Those files have specific engines set for each layer.
+* Change prototxt file with network topology to Intel MKL's optimized versions. Intel® Distribution of Caffe* includes optimized (for Intel MKL2017) versions of popular prototxt files. Those files have specific engines set for each layer.
 * Use [LMDB](https://en.wikipedia.org/wiki/Lightning_Memory-Mapped_Database) data layer (Using ‘Images’ layer as data source will result in suboptimal performance). Our recommendation is to use 95% compression ratio for LMDB, or to achieve maximum theoretical performance - don't use any data layer. 
 * Change batchsize in prototxt files. On some configurations higher batchsize will leads to better results.
 * Current implementation uses OpenMP threads. By default the number of OpenMP threads is set to the number of CPU cores. Each one thread is bound to a single core to achieve best performance results. It is however possible to use own configuration by providing right one through OpenMP environmental variables like KMP_AFFINITY, OMP_NUM_THREADS or GOMP_CPU_AFFINITY. For Intel Xeon Phi™ product family single-node we recommend to use OMP_NUM_THREADS = numer_of_corres-2.
@@ -64,4 +64,5 @@ solver_mode: CPU
 * The best scaling performance on multi-node can be achieved by using `2^n-1` nodes which guarantees a perfect binary-tree.
 
 
-` *Other names and brands may be claimed as the property of others`
+***
+ *Other names and brands may be claimed as the property of others
