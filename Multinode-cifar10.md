@@ -2,7 +2,12 @@
 This is a part of [Multi-node guide](Multinode-guide).  It is recommended to start from there. It is assumed that you have already completed the compilation tutorial.
 
 ## Introduction
-This tutorial explains basics behind distributed training using Intel® Distribution of Caffe*. The cifar10 example is a good warm-up. Before you start distributed training on bigger networks, please make sure to try it. First, please complete the single node tutorial for cifar10 at http://caffe.berkeleyvision.org/gathered/examples/cifar10.html. The multi-node distributed training is an extension of the single-node capabilities therfore the knowledge of single node is necessary to understand what is going on.
+This tutorial explains basics behind distributed training using Intel® Distribution of Caffe*. The cifar10 example is a good warm-up. Before you start distributed training on bigger networks, please make sure to try it. First, please complete the single node tutorial for cifar10 at http://caffe.berkeleyvision.org/gathered/examples/cifar10.html. The multi-node distributed training is an extension of the single-node capabilities therfore the knowledge of single node is necessary to understand what is going on. There you should learn that you need Cifar10 database which you can get by running:
+```bash
+data/cifar10/get_cifar10.sh
+examples/cifar10/create_cifar10.sh
+```
+which will download the dataset and prepare it for calculation.
 
 ### Enabling multi-node
 To communicate with each other, nodes use MPI (Message Passing Interface). Launching Intel® Distribution of Caffe* in the distributed training mode is as simple as adding command line option: `--param_server=mpi` when running with `mpirun` or `mpiexec`. If this option is not specified, all of the instances will use the single-node mode individually.
