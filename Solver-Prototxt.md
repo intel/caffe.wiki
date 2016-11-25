@@ -78,3 +78,14 @@ Options include:
 1. Adam "Adam"
 1. Nesterov’s Accelerated Gradient "Nesterov"
 1. RMSprop "RMSProp"
+
+#### engine
+
+This parameter indicates what engine will be used for training of selected model. 
+
+Options include:
+
+1. "MKL2017"
+2. "MKLDNN"
+3. "CAFFE"
+
