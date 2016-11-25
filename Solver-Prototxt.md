@@ -89,3 +89,18 @@ Options include:
 2. "MKLDNN"
 3. "CAFFE"
 
+Example of Lenet solver to use engine MKL2017:
+    net: "examples/mnist/lenet_train_test.prototxt"
+    test_iter: 100
+    test_interval: 500
+    base_lr: 0.01
+    momentum: 0.9
+    weight_decay: 0.0005
+    lr_policy: "inv"
+    gamma: 0.0001
+    power: 0.75
+    display: 100
+    max_iter: 10000
+    snapshot: 5000
+    snapshot_prefix: "examples/mnist/lenet"
+    solver_mode: CPU
