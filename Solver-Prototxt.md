@@ -90,6 +90,7 @@ Options include:
 3. "CAFFE"
 
 Example of Lenet solver to use engine MKL2017:
+
     net: "examples/mnist/lenet_train_test.prototxt"
     test_iter: 100
     test_interval: 500
