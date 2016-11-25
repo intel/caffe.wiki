@@ -105,3 +105,4 @@ Example of Lenet solver to use engine MKL2017:
     snapshot: 5000
     snapshot_prefix: "examples/mnist/lenet"
     solver_mode: CPU
+    engine: "MKL2017"
