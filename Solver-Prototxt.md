@@ -15,7 +15,7 @@ This parameter indicates how the learning rate should change over time. This val
 This parameter sets engine to be used for model to be trained. Possible values are: "MKL2017", "MKLDNN", "CAFFE".
 
 Example of lenet solver using MKL2017 engine:
-`
+
 net: "examples/mnist/lenet_train_test.prototxt"
 test_iter: 100
 test_interval: 500
@@ -31,4 +31,3 @@ snapshot: 5000
 snapshot_prefix: "examples/mnist/lenet"
 solver_mode: CPU
 **engine: "MKL2017"**
-`
