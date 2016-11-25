@@ -10,6 +10,13 @@ This parameter indicates the base (beginning) learning rate of the network. The 
 
 This parameter indicates how the learning rate should change over time. This value is a quoted string.
 
+##### engine
+
+This parameter sets engine to be used for model to be trained. Possible values are: "MKL2017", "MKLDNN", "CAFFE".
+Example:
+   engine: "MKL2017"
+
+
 Options include:
 
 1. "step" - drop the learning rate in step sizes indicated by the **gamma** parameter.
