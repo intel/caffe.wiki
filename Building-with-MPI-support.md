@@ -18,7 +18,7 @@ MPICH is distributed by packages system, however by default it is not loaded in 
 CMake generates (by default) make files which then you can build with. All configuration is passed by command line when running cmake first time. Usually you want to create build directory where you run cmake command from.
 
 Steps to build it:
-* Set Intel MPI vars with `mpivars.sh intel64` script (e.g. `source /opt/intel/impi/5.0.3.048/bin64/mpivars.sh intel64`)
+* Set Intel MPI vars with `mpivars.sh` script (e.g. `source /opt/intel/impi/5.0.3.048/bin64/mpivars.sh`)
 * Create build directory: `mkdir build`
 * Change directory to build: `cd build`
 * Run CMake command: `CXX=mpicxx cmake .. -DBLAS=mkl -DUSE_MPI=1 -DCPU_ONLY=1`
