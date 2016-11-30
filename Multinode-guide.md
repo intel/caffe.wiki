@@ -145,7 +145,7 @@ Detailed instructions on building Intel® Distribution of Caffe* for multi-node 
 
 On master machine:
  1. Clone Intel® Distribution of Caffe* in home directory: `git clone https://github.com/intel/caffe.git intelcaffe`
- 2. Set up MPI environment with `mpivars.sh intel64` script (e.g. `source /opt/intel/impi/5.0.3.048/bin64/mpivars.sh intel64`)
+ 2. Set up MPI environment with `mpivars.sh` script (e.g. `source /opt/intel/impi/5.0.3.048/bin64/mpivars.sh`)
  3. Change directory to intelcaffe: `cd intelcaffe`
  4. Create build directory: `mkdir build`
  5. Change directory to build: `cd build`
