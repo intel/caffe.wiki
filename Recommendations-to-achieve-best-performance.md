@@ -68,11 +68,11 @@ Intel distribution of Caffe allow user to easly benchmark any topology and check
 
 `caffe time --model=[path_path_to_prtotxt_file_with_model] -iterations [number_of_iterations]`
 
-Example
+Example:
 
 `./build/tools/caffe time --model=models/bvlc_googlenet/train_val.prototxt -iterations 100`
 
-To achieve results in `images/s` follow find last section of the log: 
+To achieve results in `images/s` follow find last section in the log: 
 
 `Average Forward pass: xxx ms.
  Average Backward pass: xxx ms.
