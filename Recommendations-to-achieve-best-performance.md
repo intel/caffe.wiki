@@ -65,15 +65,21 @@ solver_mode: CPU
 
 **Intel distribution of Caffe Benchmark**
 Intel distribution of Caffe allow user to easly benchmark any topology and check their perofmrance. To run it just enter the command:
+
 `caffe time --model=[path_path_to_prtotxt_file_with_model] -iterations [number_of_iterations]`
+
 Example
+
 `./build/tools/caffe time --model=models/bvlc_googlenet/train_val.prototxt -iterations 100`
 
 To achieve results in `images/s` follow find last section of the log: 
+
 `Average Forward pass: xxx ms.
  Average Backward pass: xxx ms.
  Average Forward-Backward: xxx ms.`
+
 and use equation:
+
 ` [Images/s] = batchsize * 1000 / Average Forward-Backward [ms]`
 
 ***
