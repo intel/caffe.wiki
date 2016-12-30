@@ -5,7 +5,7 @@ This is an introduction to multi-node training with Intel® Distribution of Caff
 To make the practical part of this guide more comprehensible, the instructions assume you have configured from scratch a cluster comprising 4 nodes. You will learn how to configure such a cluster, how to compile Intel® Distribution of Caffe\*, how to run a training of a particular model, and how to verify the network actually have trained.
 
 ## How it works
-In case you are not interested in how multi-node in Intel® Distribution of Caffe\* works and just want to run the training, please skip to the [practical part](configuring-cluster-for-intel-distribution-of-caffe) chapter of this Wiki.
+In case you are not interested in how multi-node in Intel® Distribution of Caffe\* works and just want to run the training, please skip to the [practical part](#configuring-cluster-for-intel-distribution-of-caffe) chapter of this Wiki.
 
 Intel® Distribution of Caffe\* is designed for both single-node and multi-node operation. Here, the multi-node part is explained.
 
