@@ -99,13 +99,14 @@ Master machine can also ping itself by `ansible ourmaster -m ping` and entire in
 ### Installing tools
 On master machine use *ansible* to install packages listed by running the command below for the entire cluster.
 ```bash
-$ ansible all -m shell -a 'yum -y install python-devel boost boost-devel cmake numpy numpy-devel gflags \
-  gflags-devel glog glog-devel protobuf protobuf-devel hdf5 hdf5-devel lmdb lmdb-devel leveldb leveldb-devel \
-  snappy-devel opencv opencv-devel'
+$ ansible all -m shell -a 'yum -y install python-devel boost boost-devel cmake numpy \
+  numpy-devel gflags gflags-devel glog glog-devel protobuf protobuf-devel hdf5 hdf5-devel \
+  lmdb lmdb-devel leveldb leveldb-devel snappy-devel opencv opencv-devel'
 ```
 Optionally you can install additional system tools you may find usefull.
 ```bash
-$ ansible all -m shell -a 'yum install -y mc cpuinfo htop tmux screen iftop iperf vim wget'
+$ ansible all -m shell -a 'yum install -y mc cpuinfo htop tmux screen iftop iperf \
+  vim wget'
 ```
 You might be required to turn off the firewall on each node (refer to [Firewalls and MPI](https://software.intel.com/en-us/articles/firewalls-and-mpi) for more information), too.
 ```bash
