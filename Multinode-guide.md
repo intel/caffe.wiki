@@ -25,10 +25,7 @@ One approach is to divide your training data set into disjoint subsets of roughl
 An easier approach is to simply distribute the full data set on all nodes and configure data layer to draw different subset on each node. Remember to set shuffle:true for the training phase in prototxt. Since each node has its own unique randomizing seed, it will effectively draw unique image subset.
 
 ### Communication
-Intel® Distribution of Caffe\* is utilizing Intel® Machine Learning Scaling Library (MLSL) which provides communication primitives for data parallelism and model parallelism, communication patterns for SGD and its variants (AdaGrad, Momentum, etc), distributed weight update. It is optimized for Intel® Xeon® and Intel® Xeon Phi (TM) processors and supports Intel® Omni-Path Architecture, Infiniband and Ethernet.
-Refer to MLSL Wiki for more details on the library.
-
-Current release of Intel® Distribution of Caffe\* has been verified functionally for data parallelism with Stochastic Gradient Descent algorithm. The performance and scalability have been achieved for up 16 nodes. However there are no software limitations to configure any number of nodes for distributed training.
+Intel® Distribution of Caffe\* is utilizing Intel® Machine Learning Scaling Library (MLSL) which provides communication primitives for data parallelism and model parallelism, communication patterns for SGD and its variants (AdaGrad, Momentum, etc), distributed weight update. It is optimized for Intel® Xeon® and Intel® Xeon Phi (TM) processors and supports Intel® Omni-Path Architecture, Infiniband and Ethernet. Refer to [MLSL Wiki](https://github.com/01org/MLSL) or "MLSL Developer Guide and Reference" for more details on the library.
 
 ### Snapshots
 Snapshots are saved only by the node hosting the root process (rank number 0). In order to resume training from a snapshot the file has to be populated across all nodes participating in a training.
@@ -55,13 +52,13 @@ On each machine install “Extra Packages for Enterprise Linux”:
 $ yum install epel-release
 $ yum clean all
 ```
-On master machine install “Development Tools” and ansible:
+On master machine install *"Development Tools"* and *ansible*:
 ```bash
 $ yum groupinstall "Development Tools"
 $ yum install ansible
 ```
 ### Configuring ansible and ssh
-Configure ansible's inventory on master machine by adding sections ourmaster and ourcluster in `/etc/ansible/` hosts and fill in slave IPs:
+Configure *ansible's* inventory on master machine by adding sections ourmaster and ourcluster in `/etc/ansible/` hosts and fill in slave IPs:
 ```Ini
 [ourmaster]
 192.161.31.1
@@ -78,7 +75,7 @@ $ ssh-copy-id -i ~/.ssh/id_rsa.pub 192.161.32.2
 $ ssh-copy-id -i ~/.ssh/id_rsa.pub 192.161.32.3
 $ ssh-copy-id -i ~/.ssh/id_rsa.pub 192.161.32.4
 ```
-Verify ansible works by running ping command from master machine. The slave machines should respond.
+Verify *ansible* works by running ping command from master machine. The slave machines should respond.
 ```bash
 $ ansible ourcluster -m ping
 ```
@@ -99,8 +96,8 @@ Example output:
 ```
 Master machine can also ping itself by `ansible ourmaster -m ping` and entire inventory by `ansible all -m ping`.
 
-### Installing system software dependencies
-On master machine use ansible to install packages for entire cluster by running the command below.
+### Installing tools
+On master machine use *ansible* to install packages listed by running the command below for the entire cluster.
 ```bash
 $ ansible all -m shell -a 'yum -y install python-devel boost boost-devel cmake numpy numpy-devel gflags \
   gflags-devel glog glog-devel protobuf protobuf-devel hdf5 hdf5-devel lmdb lmdb-devel leveldb leveldb-devel \
@@ -120,7 +117,7 @@ The cluster is ready to deploy binaries of Intel® Distribution of Caffe\*. Let�
 This chapter explains how to build Intel® Distribution of Caffe\* for multi-node (distributed) training of neural networks.
 
 ### Installing Intel® Machine Learning Scaling Library
-Download the [MLSL Beta 2017](https://github.com/01org/MLSL/releases/tag/v2017-Beta) package to master machine. Use ansible to populate installation package to the remaining cluster nodes.
+Download the [MLSL Beta 2017](https://github.com/01org/MLSL/releases/tag/v2017-Beta) package to master machine. Use *ansible* to populate installation package to the remaining cluster nodes.
 ```bash
 $ ansible ourcluster -m synchronize -a 'src=~/intel-mlsl-devel-64-2017.0-006.x86_64.rpm dest=~/'
 ```
