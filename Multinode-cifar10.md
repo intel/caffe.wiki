@@ -1,5 +1,5 @@
 # Multi-node CIFAR10
-This is a part of [Multi-node guide](Multinode-guide).  It is recommended to start from there. It is assumed that you have already completed the compilation tutorial.
+This is a part of [Multi-node guide](Multinode-guide). It is assumed you have completed the [cluster configuration](Multinode-guide#configuring-cluster-for-intel-distribution-of-caffe) and [Caffe build](Multinode-guide#building-intel-distribution-of-caffe) tutorials.
 
 ## Introduction
 This tutorial explains basics behind distributed training using Intel® Distribution of Caffe*. The cifar10 example is a good warm-up. Before you start distributed training on bigger networks, please make sure to try it. First, please complete the single node tutorial for cifar10 at http://caffe.berkeleyvision.org/gathered/examples/cifar10.html. The multi-node distributed training is an extension of the single-node capabilities therfore the knowledge of single node is necessary to understand what is going on. There you should learn that you need Cifar10 database which you can get by running:
@@ -24,10 +24,10 @@ Please try some MPI tutorials before proceeding, i.e. from http://mpitutorial.co
 The basic scenario works like this:
 
 ```bash
-mpirun -host localhost -n <NUMBER_OF_PROCESSES> /path/to/built/tools/caffe train --solver=/path/to/proto --param_server=mpi
+mpirun -host localhost -n <NUMBER_OF_PROCESSES> /path/to/built/tools/caffe train --solver=/path/to/proto --param_server=mlsl
 ```
 
-The mpirun (mpiexec) executes N (-n) processes on a comma separated list of hosts (-host). The process it executes multiple times is given as arguments together with command line options (very similar like running Valgrind or GDB). Therefore, `/path/to/built/tools/caffe train --solver=/path/to/proto --param_server=mpi` will execute `<NUMBER_OF_PROCESSES>` times on a single local host. When the flag `--param_server=mpi` is passed to Intel® Distribution of Caffe* in this form, the train function will use all available processes in MPI COMM_WORLD to train in multi-node.
+The mpirun (mpiexec) executes N (-n) processes on a comma separated list of hosts (-host). The process it executes multiple times is given as arguments together with command line options (very similar like running Valgrind or GDB). Therefore, `/path/to/built/tools/caffe train --solver=/path/to/proto --param_server=mlsl` will execute `<NUMBER_OF_PROCESSES>` times on a single local host. When the flag `--param_server=mlsl` is passed to Intel® Distribution of Caffe* in this form, the train function will use all available processes in MPI COMM_WORLD to train in multi-node.
 
 An example prepared in `examples/cifar10/train_full_multinode_mpi.sh` looks as follows:
 ```bash
@@ -37,7 +37,7 @@ echo "executing 4 nodes with mpirun"
 
 OMP_NUM_THREADS=1 \
 mpirun -l -host 127.0.0.1 -n 4 \
-$TOOLS/caffe train --solver=examples/cifar10/cifar10_full_solver.prototxt --param_server=mpi
+$TOOLS/caffe train --solver=examples/cifar10/cifar10_full_solver.prototxt --param_server=mlsl
 ```
 There is no need to change the solver protobuf configuration.
 
@@ -46,4 +46,4 @@ This script runs four processes (one thread per process) using the same database
 Now, you can go back to the main multi-node guide and continue or try the googlenet tutorial linked in the **practical part** of the guide.
 
 ***
- *Other names and brands may be claimed as the property of others
+ *Other names and brands may be claimed as the property of others.
