@@ -172,7 +172,7 @@ Execute make command to build Intel® Distribution of Caffe\* with multi-node su
 $ make -j <number_of_physical_cores> -k
 ```
 ### Building from CMake
-This section covers only the portion required to build Intel® Distribution of Caffe\* with multi-node support using CMake. Please refer to Caffe documentation for general information on how to build Caffe using CMake.
+This section covers only the portion required to build Intel® Distribution of Caffe\* with multi-node support using CMake. Please refer to [Caffe documentation](http://caffe.berkeleyvision.org/installation.html) for general information on how to build Caffe using CMake.
 Start by changing work directory to the location where Intel® Distribution of Caffe\* repository have been downloaded (e.g. `~/intelcaffe`).
 ```bash
 $ cd ~/intelcaffe
