@@ -1,10 +1,8 @@
 # Multi-node GoogLeNet #
-This is a part of [Multi-node guide](Multinode-guide). It is recommended to start from there.
+This is a part of [Multi-node guide](Multinode-guide). It is assumed you have completed the cluster configuration and Caffe build tutorials.
 
 ## Introduction ##
-This tutorial explains how to train GoogLeNet. It builds up on the knowledge from the CIFAR10 example. If you have not done it yet, please go back to the Multi-node guide.
-
-You should try the single-node example first. See tutorial on official Caffe webpage: http://caffe.berkeleyvision.org/gathered/examples/imagenet.html.
+The tutorial explains how to train GoogLeNet. It extends [CIFAR10 tutorial](multinode-cifar10), so please complete [CIFAR10 tutorial](multinode-cifar10) first in case you haven't done it yet.
 
 To specify the hostfile for use with MPI you can use: `mpirun --hostfile path/to/host/file ...`. See MPI tutorials for details, i.e. at http://mpitutorial.com/tutorials/mpi-hello-world/.
 
@@ -87,7 +85,7 @@ snapshot_prefix: "multinode_googlenet"
 All you have to do now, is to run training:
 ```bash
 mpirun --hostfile path/to/hostfile -n 2 ./build/tools/caffe train \
---solver=models/bvlc_googlenet/quick_solver.prototxt --param_server=mpi
+--solver=models/bvlc_googlenet/quick_solver.prototxt --param_server=mlsl
 ```
 
 #### With LMDB
@@ -138,6 +136,4 @@ layer {
 }
 ```
 
-The uncompressed lmdb works the same as compressed, although the compressed should
-be
-faster.
+The uncompressed lmdb works the same as compressed, although the compressed should be faster.
