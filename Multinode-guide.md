@@ -120,7 +120,8 @@ This chapter explains how to build Intel® Distribution of Caffe\* for multi-nod
 ### Installing Intel® Machine Learning Scaling Library
 Download the [MLSL Beta 2017](https://github.com/01org/MLSL/releases/tag/v2017-Beta) package to master machine. Use *ansible* to populate installation package to the remaining cluster nodes.
 ```bash
-$ ansible ourcluster -m synchronize -a 'src=~/intel-mlsl-devel-64-2017.0-006.x86_64.rpm dest=~/'
+$ ansible ourcluster -m synchronize -a \
+  'src=~/intel-mlsl-devel-64-2017.0-006.x86_64.rpm dest=~/'
 ```
 Install MLSL on each node in the cluster.
 ```bash
