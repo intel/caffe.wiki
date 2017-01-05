@@ -10,7 +10,7 @@ examples/cifar10/create_cifar10.sh
 which will download the dataset and prepare it for calculation.
 
 ### Enabling multi-node
-To communicate with each other, nodes use MPI (Message Passing Interface). Launching Intel® Distribution of Caffe* in the distributed training mode is as simple as adding command line option: `--param_server=mpi` when running with `mpirun` or `mpiexec`. If this option is not specified, all of the instances will use the single-node mode individually.
+Launching Intel® Distribution of Caffe* in the distributed training mode is as simple as adding command line option: `--param_server=mlsl` when running with `mpirun` or `mpiexec`. If this option is not specified, all of the instances will use the single-node mode individually.
 
 ## Training
 When you are done testing single-node, you are ready to try multi-node training on a single machine.
@@ -18,8 +18,6 @@ When you are done testing single-node, you are ready to try multi-node training 
 ### "Multi-node" on a single machine
 
 The example here is prepared for an easy start, therefore it will be run on a **single machine** spawning **multiple processes** just like they would on a cluster.
-
-Please try some MPI tutorials before proceeding, i.e. from http://mpitutorial.com/tutorials/mpi-hello-world/.
 
 The basic scenario works like this:
 
