@@ -19,7 +19,8 @@ The example here is prepared for an easy start, therefore it will be run on a **
 The basic scenario works like this:
 
 ```bash
-mpirun -host localhost -n <NUMBER_OF_PROCESSES> /path/to/built/tools/caffe train --solver=/path/to/proto
+mpirun -host localhost -n <NUMBER_OF_PROCESSES> \
+/path/to/built/tools/caffe train --solver=/path/to/proto
 ```
 
 The mpirun (mpiexec) executes N (-n) processes on a comma separated list of hosts (-host). The process it executes multiple times is given as arguments together with command line options (very similar like running Valgrind or GDB). Therefore, `/path/to/built/tools/caffe train --solver=/path/to/proto` will execute `<NUMBER_OF_PROCESSES>` times on a single local host.
