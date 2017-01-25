@@ -4,14 +4,8 @@ This is a part of [Multi-node guide](Multinode-guide). It is assumed you have co
 ## Introduction ##
 The tutorial explains how to train GoogLeNet. It extends [CIFAR10 tutorial](multinode-cifar10), so please complete [CIFAR10 tutorial](multinode-cifar10) first in case you haven't done it yet.
 
-To specify the hostfile for use with MPI you can use: `mpirun --hostfile path/to/host/file ...`. See MPI tutorials for details, i.e. at http://mpitutorial.com/tutorials/mpi-hello-world/.
+You can use either lmdb, compressed lmdb or images in order to specify the ImageNet data set.
 
-**From now on it is assumed, that all nodes are exactly the same. Things to be expected different will be explicitly stated.**
-
-By default, MPI uses ssh for inter-node communication, which means you should configure ssh-keys to connect without passwords. You can see the tutorial at http://www.cyberciti.biz/faq/how-to-set-up-ssh-keys-on-linux-unix/.
-
-
-To specify the imagenet dataset in the data layer you can use either lmdb, compressed lmdb or images.
 #### With Image Data Layer
 If you have chosen to use images, configure image data layer in `train_val` proto configuration (i.e. `models/bvlc_googlenet/train_val_client.prototxt`). You need to replace default data layer in GoogleNet model:
 ```protobuf
@@ -46,7 +40,7 @@ layer {
     phase: TEST
   }
   transform_param {
-	mirror: false
+    mirror: false
     crop_size: 224
     mean_value: 104
     mean_value: 117
@@ -74,7 +68,7 @@ average_loss: 40
 base_lr: 0.06
 lr_policy: "poly"
 power: 0.5
-max_iter: 100000
+max_iter: 91000
 momentum: 0.9
 weight_decay: 0.0002
 solver_mode: CPU
@@ -85,7 +79,7 @@ snapshot_prefix: "multinode_googlenet"
 All you have to do now, is to run training:
 ```bash
 mpirun --hostfile path/to/hostfile -n 2 ./build/tools/caffe train \
---solver=models/bvlc_googlenet/quick_solver.prototxt --param_server=mlsl
+--solver=models/bvlc_googlenet/quick_solver.prototxt
 ```
 
 #### With LMDB
