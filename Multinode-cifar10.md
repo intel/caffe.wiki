@@ -9,9 +9,6 @@ examples/cifar10/create_cifar10.sh
 ```
 which will download the dataset and prepare it for calculation.
 
-### Enabling multi-node
-Launching Intel® Distribution of Caffe* in the distributed training mode is as simple as adding command line option: `--param_server=mlsl` when running with `mpirun` or `mpiexec`. If this option is not specified, all of the instances will use the single-node mode individually.
-
 ## Training
 When you are done testing single-node, you are ready to try multi-node training on a single machine.
 
@@ -22,20 +19,16 @@ The example here is prepared for an easy start, therefore it will be run on a **
 The basic scenario works like this:
 
 ```bash
-mpirun -host localhost -n <NUMBER_OF_PROCESSES> /path/to/built/tools/caffe train --solver=/path/to/proto --param_server=mlsl
+mpirun -host localhost -n <NUMBER_OF_PROCESSES> /path/to/built/tools/caffe train --solver=/path/to/proto
 ```
 
-The mpirun (mpiexec) executes N (-n) processes on a comma separated list of hosts (-host). The process it executes multiple times is given as arguments together with command line options (very similar like running Valgrind or GDB). Therefore, `/path/to/built/tools/caffe train --solver=/path/to/proto --param_server=mlsl` will execute `<NUMBER_OF_PROCESSES>` times on a single local host. When the flag `--param_server=mlsl` is passed to Intel® Distribution of Caffe* in this form, the train function will use all available processes in MPI COMM_WORLD to train in multi-node.
+The mpirun (mpiexec) executes N (-n) processes on a comma separated list of hosts (-host). The process it executes multiple times is given as arguments together with command line options (very similar like running Valgrind or GDB). Therefore, `/path/to/built/tools/caffe train --solver=/path/to/proto` will execute `<NUMBER_OF_PROCESSES>` times on a single local host.
 
-An example prepared in `examples/cifar10/train_full_multinode_mpi.sh` looks as follows:
+An example prepared in `examples/cifar10/train_full_multinode.sh` looks as follows:
 ```bash
-TOOLS=./build/tools
-
-echo "executing 4 nodes with mpirun"
-
 OMP_NUM_THREADS=1 \
 mpirun -l -host 127.0.0.1 -n 4 \
-$TOOLS/caffe train --solver=examples/cifar10/cifar10_full_solver.prototxt --param_server=mlsl
+./build/tools/caffe train --solver=examples/cifar10/cifar10_full_solver.prototxt
 ```
 There is no need to change the solver protobuf configuration.
 
