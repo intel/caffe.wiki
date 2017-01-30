@@ -63,6 +63,8 @@ weight_decay: 0.0002
 solver_mode: CPU
 ```
 
+* It is possible to speed-up training by [Convolution weights initialization with Gabor Filters](https://github.com/intel/caffe/wiki/Convolution-weights-initialization-with-Gabor-Filters)
+
 **Intel distribution of Caffe Benchmark**
 Intel distribution of Caffe allow user to easly benchmark any topology and check their perofmrance. To run it just enter the command:
 
