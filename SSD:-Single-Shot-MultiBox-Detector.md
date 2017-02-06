@@ -1,7 +1,7 @@
 # Introduction
 This page covers tips and usage guide for SSD in Intel® Distribution of Caffe*, It should give you a brief introduction to help you run training, inference and scoring. For more thorough explanation visit the original project website https://github.com/weiliu89/caffe/tree/ssd. Instructions on this page will be referring to this site as the original SSD website. Links to resources mentioned below can be found there.
 
-**Note**: SSD currently does not work with `USE_MKL2017_AS_DEFAULT_ENGINE=ON` flag nor `-engine MKL2017` command-line argument. The engine is specified per layer in prototxt. It will change soon when we will have MKL2017 support SSD specific concat and dilated convolution layers.
+**Note**: SSD currently does not work with `USE_MKL2017_AS_DEFAULT_ENGINE=ON` flag nor `-engine MKL2017` command-line argument. The engines are already specified per layer in prototxt. Do not specify default engine when using SSD as they overwrite the per layer settings. It will change soon when we will have MKL2017 support SSD specific concat and dilated convolution layers.
 
 ## Setting up
 1. **Modify** `examples/ssd/ssdvars.sh` file according to your needs and call:
