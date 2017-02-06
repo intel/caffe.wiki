@@ -55,7 +55,7 @@ download and extract ONLY the pre-trained model from links at the bottom of orig
 and put the *1200000.caffemodel file inside: examples/ssd/VGGNet/VOC0712/SSD_300x300/ 
 Run the line below and wait patiently for the result:
 ```
-caffe test --detection --weights=<weights file> --model=<model file> --iterations=<no of iterations>
+caffe test --detection --weights=<weights file> --model=<model file> --iterations=<no of iters>
 ```
 Switch --detection turns on SSD. By default it's false so when the switch does not appear in the command, classification is executed.
 The output should be like below, where detection_eval = XXXX is the mAP score:
