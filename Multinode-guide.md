@@ -257,7 +257,7 @@ Update your model file `models/bvlc_googlenet/train_val_client.prototxt`:
 Synchronize the `intelcaffe` directories, change your working directory to `intelcaffe` and start the training process with the following command:
 ```bash
 $ mpirun -n 4 -ppn 1 -machinefile ~/mpd.hosts ./build/tools/caffe train \
-  --solver=models/bvlc_googlenet/solver_client.prototxt -engine=MKL2017 2>&1 | tee -i ~/intelcaffe/multinode_train.out
+  --solver=models/bvlc_googlenet/solver_client.prototxt --engine=MKL2017 2>&1 | tee -i ~/intelcaffe/multinode_train.out
 ```
 Log from the training process will be written to multinode_train.out file.
 
