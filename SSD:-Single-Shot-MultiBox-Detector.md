@@ -1,11 +1,14 @@
 # Introduction
-This page covers tips and usage guide for SSD in Intel® Distribution of Caffe*, It should give you a brief introduction to help you run training, inference and scoring. For more thorough explanation visit the original project website https://github.com/weiliu89/caffe/tree/ssd.
+This page covers tips and usage guide for SSD in Intel® Distribution of Caffe*, It should give you a brief introduction to help you run training, inference and scoring. For more thorough explanation visit the original project website https://github.com/weiliu89/caffe/tree/ssd. Instructions on this page will be redirecting you to this site as the original SSD webiste. Links to resources mentioned below can be found there.
 
-SSD currently does not work with USE_MKL2017_AS_DEFAULT_ENGINE flag nor `-engine MKL2017` command-line argument.
+**Note**: SSD currently does not work with `USE_MKL2017_AS_DEFAULT_ENGINE=ON` flag nor `-engine MKL2017` command-line argument.
 
 ## Setting up
-1. **Modify** and **source** ssdvars.sh
-2. Download __fully convolutional reduced (atrous) VGGNet__ from original SSD project website and extract .caffemodel only. By default, we assume the model is stored in $CAFFE_ROOT/examples/ssd/VGGNet/
+1. **Modify** `examples/ssd/ssdvars.sh` file according to your needs and call:
+```
+source examples/ssd/ssdvars.sh
+```
+2. Download __fully convolutional reduced (atrous) VGGNet__ from original SSD project website and extract .caffemodel only. By default, we assume the model is stored in $CAFFE_ROOT/examples/ssd/VGGNet/.
 
 
 ## Datasets
@@ -13,7 +16,7 @@ You can download datasets as instructed in the original SSD project github site.
 
 
 ### VOC example
-LMDB creation 
+#### LMDB creation 
 download data and extract it
 ```
 #### Download the data.
@@ -91,7 +94,7 @@ You can run it the same way as VOC just specify different path to solver for coc
 Download COCO model from original SSD website.
 Run it the same way as VOC.
 You should get `mAP@0.5 = 0.430362`. 
-To test mAP@0.75 instead of default mAP@0.5 change the overlap_threshold value in the script inside the det_eval_param structure.
+To test mAP@0.75 instead of default mAP@0.5 change the overlap_threshold value in the prototxt for the MultiBoxLoss layer.
 The score should be for `mAP@75 = 0.276951`
 
 ***
