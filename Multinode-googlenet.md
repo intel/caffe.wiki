@@ -4,7 +4,7 @@ This is a part of [Multi-node guide](Multinode-guide). It is assumed you have co
 ## Introduction ##
 The tutorial explains how to train GoogLeNet. It extends [CIFAR10 tutorial](multinode-cifar10), so please complete [CIFAR10 tutorial](multinode-cifar10) first in case you haven't done it yet.
 
-You can use either lmdb, compressed lmdb or images in order to specify the ImageNet data set.
+You can use either LMDB, compressed LMDB or images in order to specify the ImageNet data set.
 
 #### With Image Data Layer
 If you have chosen to use images, configure image data layer in `train_val` proto configuration (i.e. `models/bvlc_googlenet/train_val_client.prototxt`). You need to replace default data layer in GoogleNet model:
@@ -79,7 +79,7 @@ snapshot_prefix: "multinode_googlenet"
 All you have to do now, is to run training:
 ```bash
 mpirun --hostfile path/to/hostfile -n 2 ./build/tools/caffe train \
---solver=models/bvlc_googlenet/quick_solver.prototxt
+--solver=models/bvlc_googlenet/quick_solver.prototxt --engine=MKL2017
 ```
 
 #### With LMDB
@@ -130,4 +130,4 @@ layer {
 }
 ```
 
-The uncompressed lmdb works the same as compressed, although the compressed should be faster.
+The uncompressed LMDB works the same as compressed, although the compressed should be faster.
