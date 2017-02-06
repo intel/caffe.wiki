@@ -77,12 +77,17 @@ Download models from original SSD webiste.
 Modify the paths in deploy.prototxt file to point to your output directory (i.e. $DATAPATH/data/VOCdevkit/VOC0712/results/VOC2007/SSD_300x300/Main)
 Run the below lines: 
 ```
-./build/examples/ssd/ssd_detect examples/ssd/VGGNet/VOC0712/SSD_300x300/deploy.prototxt examples/ssd/VGGNet/VOC0712/SSD_300x300/VGG_VOC0712_SSD_300x300_iter_120000.caffemodel examples/ssd/images.txt -out_file detected.txt
-python ./tools/extra/plot_detections.py --labelmap-file ./data/VOC0712/labelmap_voc.prototxt detected.txt . --save-dir . --visualize-threshold 0.2
+./build/examples/ssd/ssd_detect examples/ssd/VGGNet/VOC0712/SSD_300x300/deploy.prototxt \
+examples/ssd/VGGNet/VOC0712/SSD_300x300/VGG_VOC0712_SSD_300x300_iter_120000.caffemodel \
+examples/ssd/images.txt -out_file detected.txt
+
+python ./tools/extra/plot_detections.py \
+--labelmap-file ./data/VOC0712/labelmap_voc.prototxt \
+detected.txt . --save-dir . --visualize-threshold 0.2
 ```
 See the result - in caffe directory you will have a file fish-bike.jpg.png. You should see a person and a bicycle detected.
 
-### Instructions for COCO
+### COCO example
 #### LMDB creation
 Follow instructions in `$CAFFE_ROOT/data/coco/README.md`
 They are quite complex.
