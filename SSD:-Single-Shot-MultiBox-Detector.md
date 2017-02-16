@@ -57,8 +57,8 @@ Train your model and evaluate
 # It should reach 77.* mAP at 120k iterations according to the author's reports.
 ```
 #### Scoring
-All you need to do to run scoring(assuming you have LMDB) is:
-download and extract ONLY the pre-trained model from links at the bottom of original page,
+All you need to do to run scoring(assuming you have LMDB) and you have the trained model you want to evaluate. You can
+download one (extract ONLY the .caffemodel) from links at the bottom of original SSD github project page,
 and put the *1200000.caffemodel file inside: examples/ssd/VGGNet/VOC0712/SSD_300x300/ 
 Run the line below and wait patiently for the result:
 ```
