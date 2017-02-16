@@ -101,7 +101,7 @@ Follow instructions in `$CAFFE_ROOT/data/coco/README.md`
 They are quite complex.
 
 #### Training
-You should have cafemodel from Firstly section.
+You should have cafemodel from **Setting up** section.
 You can run it the same way as VOC just specify different path to solver for coco.
 #### Scoring
 Download COCO model from original SSD website.
