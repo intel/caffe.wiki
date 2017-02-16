@@ -1,10 +1,17 @@
 # Introduction
-This page covers tips and usage guide for SSD in Intel® Distribution of Caffe*, It should give you a brief introduction to help you run training, inference and scoring. For more thorough explanation visit the original project website https://github.com/weiliu89/caffe/tree/ssd. Instructions on this page will be referring to this site as the original SSD website. Links to resources mentioned below can be found there.
+This page covers tips and usage guide for SSD in Intel® Distribution of Caffe*, It should give you a brief introduction to help you run training, inference and scoring. The original project website is https://github.com/weiliu89/caffe/tree/ssd. Please note that it is not 100% identical.
 
-**Note**: SSD currently does not work with `USE_MKL2017_AS_DEFAULT_ENGINE=ON` flag nor `-engine MKL2017` command-line argument. The engines are already specified per layer in prototxt. Do not specify default engine when using SSD as they overwrite the per layer settings. It will change soon when we will have MKL2017 support SSD specific concat and dilated convolution layers.
+**Important Note**: SSD currently does not work with MKL2017 or MKL-DNN engine on all layers. The engines are already specified per layer in prototxt. Do not specify default engine when using SSD as that would overwrite those. It will change soon when we will have support for SSD-specific concat and dilated convolution layers. Multi-node also does not fully support SSD yet.
+
+## Changes compared to the original SSD project
+
+### Supported topologies
+Python scripts used for generation of network defining prototxt files were removed and we do not support them. They could still be used if modified correctly, but they do not generate the optimized models and were only working for gpu by default.
+
+You can find the predefined SSD topologies optimized for intel architecture based on AlexNet and VGG in `$CAFFE_ROOT/examples/ssd`. Please note, that AlexNet might not give the state of the art accuracy. We do not provide accuracy scores. Please refer to the original paper.
 
 ## Setting up
-1. **Modify** `examples/ssd/ssdvars.sh` file according to your needs and call:
+Before you start using ssd you might need to specify environment variables which can be found in `examples/ssd/ssdvars.sh`. Please **change** it to point to your specific locations. and import the variables by calling:
 ```
 source examples/ssd/ssdvars.sh
 ```
