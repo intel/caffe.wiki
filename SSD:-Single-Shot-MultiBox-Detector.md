@@ -54,8 +54,9 @@ Train your model and evaluate
 ```
 ./build/tools/caffe train -solver examples/ssd/VGGNet/VOC0712/SSD_300x300/solver.prototxt \
 -weights examples/ssd/VGGNet/VGG_ILSVRC_16_layers_fc_reduced.caffemodel
-# It should reach 77.* mAP at 120k iterations according to the author's reports.
 ```
+It should reach 77.* mAP at 120k iterations according to the author's reports.
+
 #### Scoring
 All you need to do to run scoring(assuming you have LMDB) and you have the trained model you want to evaluate. You can
 download one (extract ONLY the .caffemodel) from links at the bottom of original SSD github project page,
