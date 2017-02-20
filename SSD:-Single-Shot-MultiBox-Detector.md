@@ -56,7 +56,8 @@ Train your model and evaluate
 -weights examples/ssd/VGGNet/VGG_ILSVRC_16_layers_fc_reduced.caffemodel
 ```
 It should reach 77.* mAP at 120k iterations according to the author's reports.
-(Make sure you have completed the *Setting up* step.)
+
+(Make sure you have downloaded .caffemodel file from the **Setting up** step)
 
 #### Scoring
 All you need to do to run scoring(assuming you have LMDB) and you have the trained model you want to evaluate. You can
