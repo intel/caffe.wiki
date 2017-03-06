@@ -1,7 +1,7 @@
 Caffe Time 2.0 tool allows you to measure various performance indicators.
 
 To use it you need to compile with compile with –D PERFORMANCE_MONITORING=1 flag
-Example : rm -fr build && mkdir build && cd build && export MKLDNNROOT="" && export MKLROOT=/opt/mklml_lnx_2017.0.2.20170110/ && cmake .. -DCPU_ONLY=ON -DUSE_MKL2017_AS_DEFAULT_ENGINE=ON -DPERFORMANCE_MONITORING=ON && make all -j && cd .. 
+Example : `rm -fr build && mkdir build && cd build && export MKLDNNROOT="" && export MKLROOT=/opt/mklml_lnx_2017.0.2.20170110/ && cmake .. -DCPU_ONLY=ON -DUSE_MKL2017_AS_DEFAULT_ENGINE=ON -DPERFORMANCE_MONITORING=ON && make all -j && cd .. `
 
 Caffe has benchmark tool built in, its called caffe time. You can run it for example using below command:
 ./build/tools/caffe time -model=models/default_googlenet_v2/train_val.prototxt
