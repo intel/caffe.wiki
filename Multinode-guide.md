@@ -118,14 +118,14 @@ The cluster is ready to deploy binaries of Intel® Distribution of Caffe\*. Let�
 This chapter explains how to build Intel® Distribution of Caffe\* for multi-node (distributed) training of neural networks.
 
 ### Installing Intel® Machine Learning Scaling Library
-Download the [MLSL Beta 2017](https://github.com/01org/MLSL/releases/tag/v2017-Beta) package to master machine. Use *ansible* to populate installation package to the remaining cluster nodes.
+Download the [MLSL 2017 Preview](https://github.com/01org/MLSL/releases/tag/v2017-Preview) release package to master machine. Use *ansible* to populate installation package to the remaining cluster nodes.
 ```bash
 $ ansible ourcluster -m synchronize -a \
-  'src=~/intel-mlsl-devel-64-2017.0-006.x86_64.rpm dest=~/'
+  'src=~/intel-mlsl-devel-64-2017.0-014.x86_64.rpm dest=~/'
 ```
 Install MLSL on each node in the cluster.
 ```bash
-$ ansible all -m shell -a 'rpm -i ~/intel-mlsl-devel-64-2017.0-006.x86_64.rpm'
+$ ansible all -m shell -a 'rpm -i ~/intel-mlsl-devel-64-2017.0-014.x86_64.rpm'
 ```
 
 ### Getting Intel® Distribution of Caffe\* Source Code
@@ -133,21 +133,10 @@ On master machine execute the following git command in order to obtain the lates
 ```bash
 $ git clone https://github.com/intel/caffe.git intelcaffe
 ```
-
 ### Preparing Environment before the Build
 Configure Intel® Machine Learning Scaling Library for the build.
 ```bash
 $ source /opt/intel/mlsl_2017.0.003/intel64/bin/mlslvars.sh
-```
-Intel® Distribution of Caffe\* with MLSL 2017 Beta requires MPI. Choose one option from two available below – MPI development files are required for the build only!
-
-a) Use [Intel® MPI](https://software.intel.com/en-us/intel-mpi-library) for the build
-```bash
-$ source /opt/intel/impi/<version>/bin64/mpivars.sh release
-```
-b) Use MPICH for the build (the development package needs to be installed on master machine only – MPICH is not required to run Intel® Distribution of Caffe\*)
-```bash
-$ yum install mpich mpich-devel
 ```
 *Note:* Build of Intel® Distribution of Caffe\* will trigger Intel® Math Kernel Library for Machine Learning (MKLML) to be downloaded to the `intelcaffe/external/mkl/` directory and automatically configured.
 
