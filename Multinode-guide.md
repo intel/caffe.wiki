@@ -25,20 +25,20 @@ One approach is to divide your training data set into disjoint subsets of roughl
 An easier approach is to simply distribute the full data set on all nodes and configure data layer to draw different subset on each node. Remember to set shuffle:true for the training phase in prototxt. Since each node has its own unique randomizing seed, it will effectively draw unique image subset.
 
 ### Communication
-Intel® Distribution of Caffe\* is utilizing Intel® Machine Learning Scaling Library (MLSL) which provides communication primitives for data parallelism and model parallelism, communication patterns for SGD and its variants (AdaGrad, Momentum, etc), distributed weight update. It is optimized for Intel® Xeon® and Intel® Xeon Phi (TM) processors and supports Intel® Omni-Path Architecture, Infiniband and Ethernet. Refer to [MLSL Wiki](https://github.com/01org/MLSL) or "MLSL Developer Guide and Reference" for more details on the library.
+Intel® Distribution of Caffe\* is utilizing Intel® Machine Learning Scaling Library (MLSL) which provides communication primitives for data parallelism and model parallelism, communication patterns for SGD and its variants (AdaGrad, Momentum, etc), distributed weight update. It is optimized for Intel® Xeon® and Intel® Xeon Phi (TM) processors and supports Intel® Omni-Path Architecture, Infiniband and Ethernet. Refer to [MLSL Wiki](https://github.com/01org/MLSL) or ["MLSL Developer Guide and Reference"](https://github.com/01org/MLSL/blob/master/doc/Developer_Guide.pdf) for more details on the library.
 
 ### Snapshots
 Snapshots are saved only by the node hosting the root process (rank number 0). In order to resume training from a snapshot the file has to be populated across all nodes participating in a training.
 
 ### Test phase during training
-If test phase is enabled in the solver’s protobuf file all the nodes are caring out the tests and results are aggregated by Allreduce operation. The validation set needs to be present on every machine which have test phase specified in solver protobuf file. This is important because when you want to use the same solver file on all machines instead of working with multiple protobuf files you need to remember about that.
+If test phase is enabled in the solver’s protobuf file all the nodes are carrying out the tests and results are aggregated by Allreduce operation. The validation set needs to be present on every machine which have test phase specified in solver protobuf file. This is important because when you want to use the same solver file on all machines instead of working with multiple protobuf files you need to remember about that.
 
 ## Configuring Cluster for Intel® Distribution of Caffe\*
 This chapter explains how to configure a cluster, and what components to install in order to build Intel® Distribution of Caffe\* to start distributed training using Intel® Machine Learning Scaling Library.
 
 ### Hardware and software configuration
 Hardware assumptions for this guide: 4 machines with IP addresses in the range from `192.161.32.1` to `192.161.32.4` up the cluster
-Start from fresh installation of CentOS 7.2 64-bit. The OS image can be downloaded free of charge from the [official website](https://www.c entos.org/download). Minimal ISO is enough. You should install the OS on each node (all 4 in our example). Next upgrade to the latest version of packages (do it on each node):
+Start from fresh installation of CentOS 7.2 64-bit. The OS image can be downloaded free of charge from the [official website](https://www.centos.org/download). Minimal ISO is enough. You should install the OS on each node (all 4 in our example). Next upgrade to the latest version of packages (do it on each node):
 ```bash
 $ yum upgrade
 ```
@@ -136,7 +136,7 @@ $ git clone https://github.com/intel/caffe.git intelcaffe
 ### Preparing Environment before the Build
 Configure Intel® Machine Learning Scaling Library for the build.
 ```bash
-$ source /opt/intel/mlsl_2017.0.003/intel64/bin/mlslvars.sh
+$ source /opt/intel/mlsl_2017.0.014/intel64/bin/mlslvars.sh
 ```
 *Note:* Build of Intel® Distribution of Caffe\* will trigger Intel® Math Kernel Library for Machine Learning (MKLML) to be downloaded to the `intelcaffe/external/mkl/` directory and automatically configured.
 
