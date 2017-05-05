@@ -49,13 +49,13 @@ Before installing Intel® Distribution of Caffe\* you need to install prerequisi
 
 On each machine install “Extra Packages for Enterprise Linux”:
 ```bash
-$ yum install epel-release
-$ yum clean all
+# yum install epel-release
+# yum clean all
 ```
 On master machine install *"Development Tools"* and *ansible*:
 ```bash
-$ yum groupinstall "Development Tools"
-$ yum install ansible
+# yum groupinstall "Development Tools"
+# yum install ansible
 ```
 ### Configuring ansible and ssh
 Configure *ansible's* inventory on master machine by adding sections ourmaster and ourcluster in `/etc/ansible/` hosts and fill in slave IPs:
@@ -99,18 +99,18 @@ Master machine can also ping itself by `ansible ourmaster -m ping` and entire in
 ### Installing tools
 On master machine use *ansible* to install packages listed by running the command below for the entire cluster.
 ```bash
-$ ansible all -m shell -a 'yum -y install python-devel boost boost-devel cmake numpy \
+# ansible all -m shell -a 'yum -y install python-devel boost boost-devel cmake numpy \
   numpy-devel gflags gflags-devel glog glog-devel protobuf protobuf-devel hdf5 \
   hdf5-devel lmdb lmdb-devel leveldb leveldb-devel snappy-devel opencv opencv-devel'
 ```
 Optionally you can install additional system tools you may find usefull.
 ```bash
-$ ansible all -m shell -a 'yum install -y mc cpuinfo htop tmux screen iftop iperf \
+# ansible all -m shell -a 'yum install -y mc cpuinfo htop tmux screen iftop iperf \
   vim wget'
 ```
 You might be required to turn off the firewall on each node (refer to [Firewalls and MPI](https://software.intel.com/en-us/articles/firewalls-and-mpi) for more information), too.
 ```bash
-$ ansible all -m shell -a 'systemctl stop firewalld.service'
+# ansible all -m shell -a 'systemctl stop firewalld.service'
 ```
 The cluster is ready to deploy binaries of Intel® Distribution of Caffe\*. Let’s build it now.
 
@@ -120,12 +120,12 @@ This chapter explains how to build Intel® Distribution of Caffe\* for multi-nod
 ### Installing Intel® Machine Learning Scaling Library
 Download the [MLSL 2017 Preview](https://github.com/01org/MLSL/releases/tag/v2017-Preview) release package to master machine. Use *ansible* to populate installation package to the remaining cluster nodes.
 ```bash
-$ ansible ourcluster -m synchronize -a \
+# ansible ourcluster -m synchronize -a \
   'src=~/intel-mlsl-devel-64-2017.0-014.x86_64.rpm dest=~/'
 ```
 Install MLSL on each node in the cluster.
 ```bash
-$ ansible all -m shell -a 'rpm -i ~/intel-mlsl-devel-64-2017.0-014.x86_64.rpm'
+# ansible all -m shell -a 'rpm -i ~/intel-mlsl-devel-64-2017.0-014.x86_64.rpm'
 ```
 
 ### Getting Intel® Distribution of Caffe\* Source Code
