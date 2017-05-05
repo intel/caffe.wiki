@@ -40,7 +40,7 @@ This chapter explains how to configure a cluster, and what components to install
 Hardware assumptions for this guide: 4 machines with IP addresses in the range from `192.161.32.1` to `192.161.32.4` up the cluster
 Start from fresh installation of CentOS 7.2 64-bit. The OS image can be downloaded free of charge from the [official website](https://www.centos.org/download). Minimal ISO is enough. You should install the OS on each node (all 4 in our example). Next upgrade to the latest version of packages (do it on each node):
 ```bash
-\# yum upgrade
+# yum upgrade
 ```
 *TIP:* You can also execute `yum -y upgrade` to suppress the prompt asking for confirmation of the operation (unattended upgrade).
 
