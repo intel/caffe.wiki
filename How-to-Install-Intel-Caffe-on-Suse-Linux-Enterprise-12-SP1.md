@@ -1,4 +1,4 @@
-### Step 1:
+### Step 1: Install dependencies using zypper
 
 #!/bin/bash
 
@@ -58,7 +58,7 @@ zypper in lmdb-devel
 
 zypper in cmake 
 
-### Step 2:
+### Step 2: Install dependencies from source
 
 #!/bin/bash
 
@@ -78,7 +78,7 @@ make
 
 make install 
 
-### Step 3:
+### Step 3: Install MLSL, Caffe; Run Caffe
 
 #!/bin/bash
 
