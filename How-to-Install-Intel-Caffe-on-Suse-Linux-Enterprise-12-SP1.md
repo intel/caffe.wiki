@@ -1,5 +1,4 @@
-# Step 1
-
+`
 #!/bin/bash
 
 zypper addrepo http://download.opensuse.org/repositories/devel:libraries:c_c++/SLE_12_SP1/devel:libraries:c_c++.repo 
@@ -32,3 +31,4 @@ zypper in hdf5-devel
 zypper in lmdb 
 zypper in lmdb-devel 
 zypper in cmake 
+`
