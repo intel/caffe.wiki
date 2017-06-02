@@ -3,6 +3,7 @@ Step 1:
 #!/bin/bash
 
 zypper addrepo http://download.opensuse.org/repositories/devel:libraries:c_c++/SLE_12_SP1/devel:libraries:c_c++.repo 
+
 zypper refresh 
 zypper addrepo http://download.opensuse.org/repositories/devel:tools:building/SLE_12_SP1/devel:tools:building.repo 
 zypper refresh 
