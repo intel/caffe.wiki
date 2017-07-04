@@ -1,5 +1,3 @@
-# Build Caffe with Intel Compiler
-
 Builing the caffe with Intel Compiler allows you to take full advantage of the Intel(R) processor. 
 This is a step-by-step tutorial for building Intel caffe with MKLDNN library.
 
