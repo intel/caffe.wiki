@@ -18,7 +18,7 @@ zypper addrepo http://download.opensuse.org/repositories/Education/SLE_12/Educat
 
 zypper refresh
 
-zypper addrepo http://download.opensuse.org/repositories/multimedia:libs/SLE_12_SP1/multimedia:libs.repo 
+zypper addrepo http://download.opensuse.org/repositories/multimedia:libs/SLE_12_SP2/multimedia:libs.repo
 
 zypper refresh 
 
