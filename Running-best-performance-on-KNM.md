@@ -3,7 +3,7 @@ Please follow the instructions to run performance on KNM:
 2. Checkout IntelCaffe code (with MKL and MKL-DNN)
 3. Add prefix "numactl -m 1 " before CAFFE_COMMAND
 
-Reference training performance (image/second):
+Reference training performance (images/second):
 
 AlexNet: 1224.99
 
