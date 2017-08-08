@@ -5,7 +5,11 @@ Please follow the instructions to run performance on KNM:
 
 Reference training performance (image/second):
 AlexNet: 1224.99
+
 GoogleNet-v1: 326.46
+
 GoogleNet-v2: 218.27
+
 ResNet-50: 112.70
+
 VGG-19: 54.49
