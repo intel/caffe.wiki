@@ -122,7 +122,7 @@ On master machine execute the following git command in order to obtain the lates
 ```bash
 $ git clone https://github.com/intel/caffe.git intelcaffe
 ```
-*Note:* Build of Intel® Distribution of Caffe\* will trigger Intel® Math Kernel Library for Machine Learning (MKLML) to be downloaded to the `intelcaffe/external/mkl/` directory and automatically configured. Intel® Machine Learning Scaling Library will be downloaded in `intelcaffe/extern/mlsl` directory and automatically configured too.
+*Note:* Build of Intel® Distribution of Caffe\* will trigger Intel® Math Kernel Library for Machine Learning (MKLML) to be downloaded to the `intelcaffe/external/mkl/` directory and automatically configured. Intel® Machine Learning Scaling Library will be downloaded in `intelcaffe/external/mlsl` directory and automatically configured too.
 
 ### Building from Makefile
 This section covers only the portion required to build Intel® Distribution of Caffe\* with multi-node support using Makefile. Please refer to [Caffe documentation](http://caffe.berkeleyvision.org/installation.html) for general information on how to build Caffe using Makefile.
@@ -172,16 +172,16 @@ $ ansible ourcluster -m synchronize -a ‘src=~/intelcaffe dest=~/’
 ## Running Multi-node Training with Intel® Distribution of Caffe\*
 Instructions on how to train CIFAR10 and GoogLeNet are explained in more details in [Multi-node CIFAR10 tutorial](multinode-cifar10) and [Multi-node GoogLeNet tutorial](Multinode-googlenet). It is recommended to do CIFAR10 tutorial before you proceed. Here, the GoogLeNet will be trained on 4 node cluster. If you want to learn more about GoogLeNet training see the tutorial mentioned above as well.
 
-### Before you can train anything you need to prepare the dataset. It is assumed that you have already downloaded the ImageNet training and validation datasets, and they are stored on each node in `/home/data/imagenet/train` directory for training set and `/home/data/imagenet/val` for validation set. For details you can look at the Data Preparation section of BVLC Caffe examples at http://caffe.berkeleyvision.org/gathered/examples/imagenet.html. You can use your own data sets as well.
+Before you can train anything you need to prepare the dataset. It is assumed that you have already downloaded the ImageNet training and validation datasets, and they are stored on each node in `/home/data/imagenet/train` directory for training set and `/home/data/imagenet/val` for validation set. For details you can look at the Data Preparation section of BVLC Caffe examples at http://caffe.berkeleyvision.org/gathered/examples/imagenet.html. You can use your own data sets as well.
 
-### Next step is to create machine file `~/mpd.hosts` on master node for controlling the placement of MPI process across the machines:
+Next step is to create machine file `~/mpd.hosts` on master node for controlling the placement of MPI process across the machines:
 ```Ini
 192.161.32.1
 192.161.32.2
 192.161.32.3
 192.161.32.4
 ```
-### Update your model file `models/bvlc_googlenet/train_val_client.prototxt`:
+Update your model file `models/bvlc_googlenet/train_val_client.prototxt`:
 ```protobuf
  name: "GoogleNet"
  layer {
@@ -227,14 +227,13 @@ Instructions on how to train CIFAR10 and GoogLeNet are explained in more details
    }
  }
 
-### Synchronize the `intelcaffe` directories, change your working directory to `intelcaffe`.
-```
-### Preparing Environment before running
+Synchronize the `intelcaffe` directories, change your working directory to `intelcaffe`.
+
 Configure Intel® Machine Learning Scaling Library.
 ```bash
 $ source intelcaffe/extern/mlsl/l_mlsl_2017.1.016/intel64/bin/mlslvars.sh
 ```
-### And start the training process with the following command:
+And start the training process with the following command:
 ```bash
 $ mpirun -n 4 -ppn 1 -machinefile ~/mpd.hosts ./build/tools/caffe train \
   --solver=models/bvlc_googlenet/solver_client.prototxt --engine=MKL2017 2>&1 | tee -i ~/intelcaffe/multinode_train.out
