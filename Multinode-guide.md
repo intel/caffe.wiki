@@ -122,7 +122,7 @@ On master machine execute the following git command in order to obtain the lates
 ```bash
 $ git clone https://github.com/intel/caffe.git intelcaffe
 ```
-*Note:* Build of Intel® Distribution of Caffe\* will trigger Intel® Math Kernel Library for Machine Learning (MKLML) to be downloaded to the `intelcaffe/external/mkl/` directory and automatically configured. Intel® Machine Learning Scaling Library will be downloaded in `intelcaffe/external/mlsl` directory and automatically configured too.
+*Note:* Build of Intel® Distribution of Caffe\* will trigger Intel® Math Kernel Library for Machine Learning (MKLML) and Machine Learning Scaling Library (MLSL) to be downloaded to the `intelcaffe/external/mkl/` and `intelcaffe/external/mlsl` directory and automatically configured.
 
 ### Building from Makefile
 This section covers only the portion required to build Intel® Distribution of Caffe\* with multi-node support using Makefile. Please refer to [Caffe documentation](http://caffe.berkeleyvision.org/installation.html) for general information on how to build Caffe using Makefile.
@@ -231,7 +231,7 @@ Synchronize the `intelcaffe` directories, change your working directory to `inte
 
 Configure Intel® Machine Learning Scaling Library.
 ```bash
-$ source intelcaffe/extern/mlsl/l_mlsl_2017.1.016/intel64/bin/mlslvars.sh
+$ source external/mlsl/l_mlsl_2017.1.016/intel64/bin/mlslvars.sh
 ```
 And start the training process with the following command:
 ```bash
