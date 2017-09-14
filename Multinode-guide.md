@@ -226,7 +226,7 @@ Update your model file `models/bvlc_googlenet/train_val_client.prototxt`:
    new_height: 256
    }
  }
-
+```
 Synchronize the `intelcaffe` directories, change your working directory to `intelcaffe`.
 
 Configure Intel® Machine Learning Scaling Library.
