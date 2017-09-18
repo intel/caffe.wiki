@@ -181,7 +181,7 @@ Next step is to create machine file `~/mpd.hosts` on master node for controlling
 192.161.32.3
 192.161.32.4
 ```
-Update your model file `models/bvlc_googlenet/train_val_client.prototxt`:
+Update lmdb path in your model file `models/intel_optimized_models/multinode/googlenet_4nodes/train_val.prototxt`:
 ```protobuf
  name: "GoogleNet"
  layer {
@@ -236,15 +236,15 @@ $ source external/mlsl/l_mlsl_2017.1.016/intel64/bin/mlslvars.sh
 And start the training process with the following command:
 ```bash
 $ ./scripts/run_intelcaffe.sh --host ~/mpd.hosts --solver \
-      models/intel_optimized_models/multinode/solver.prototxt --benchmark none
+      models/intel_optimized_models/multinode/googlnet_4nodes/solver.prototxt --benchmark none
 ```
 Log from the training process will be written to result-{date}/outputCluster-{cpu_model}-{num_nodes}.txt file.
 
 ### Test the trained network
 When the training is finished, you can test how your network has trained with the following command:
 ```bash
-$ ./build/tools/caffe test --model=models/bvlc_googlenet/train_val_client.prototxt 
-  --weights=multinode_googlenet_iter_100000.caffemodel --iterations=1000
+$ ./build/tools/caffe test --model=models/intel_optimized_models/multinode/train_val.prototxt 
+  --weights=models/intel_optimized_models/multinode/googlenet_4nodes/googlenet_iter_350000.caffemodel --iterations=1000
 ```
 Look at the bottom lines of output from the above command which contains `loss3/top-1` and `loss3/top-5`. The values should be around `loss3/top-1 = 0.69` and `loss3/top-5 = 0.886`.
 
