@@ -235,7 +235,9 @@ $ source external/mlsl/l_mlsl_2017.1.016/intel64/bin/mlslvars.sh
 ```
 And start the training process with the following command:
 ```bash
-$ ./scripts/run_intelcaffe.sh --host ~/mpd.hosts --solver models/bvlc_googlenet/solver_client.prototxt --benchmark none
+$ ./scripts/run_intelcaffe.sh --host ~/mpd.hosts --solver \
+      models/bvlc_googlenet/solver_client.prototxt \
+      --benchmark none
 ```
 Log from the training process will be written to result-{date}/outputCluster-{cpu_model}-{num_nodes}.txt file.
 
