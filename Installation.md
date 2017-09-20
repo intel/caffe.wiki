@@ -2,6 +2,9 @@ The official [installation instructions](http://caffe.berkeleyvision.org/install
 
 These unofficial instructions collect tips and guides but without any guarantees. Please add any missing details and correct any mistakes.
 
+## Installation from Docker
+- https://github.com/intel/caffe/tree/master/docker#running-caffe-using-the-docker-image
+
 ## Linux
 - [[Ubuntu 14.04/Cuda 7 for EC2|Caffe-on-EC2-Ubuntu-14.04-Cuda-7]]: AMI and installation script that works on EC2 g2.2xlarge and g2.8xlarge instances.
 - [[Ubuntu 14.04 VirtualBox VM|Ubuntu-14.04-VirtualBox-VM]]: virtual machine installation with CUDA 6.5 and system Python.
