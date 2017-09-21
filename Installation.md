@@ -3,7 +3,7 @@ The official [installation instructions](http://caffe.berkeleyvision.org/install
 These unofficial instructions collect tips and guides but without any guarantees. Please add any missing details and correct any mistakes.
 
 ## Docker
-- https://github.com/intel/caffe/tree/master/docker#running-caffe-using-the-docker-image
+- Please follow the instructions (https://github.com/intel/caffe/tree/master/docker)
 - Note that you may need to specify proxy in Dockerfile (e.g., docker/standalone/cpu-ubuntu/Dockerfile)
 
 ## Linux
