@@ -4,6 +4,7 @@ These unofficial instructions collect tips and guides but without any guarantees
 
 ## Docker
 - https://github.com/intel/caffe/tree/master/docker#running-caffe-using-the-docker-image
+- Note that you may need to specify proxy in Dockerfile (e.g., docker/standalone/cpu-ubuntu/Dockerfile)
 
 ## Linux
 - [[Ubuntu 14.04/Cuda 7 for EC2|Caffe-on-EC2-Ubuntu-14.04-Cuda-7]]: AMI and installation script that works on EC2 g2.2xlarge and g2.8xlarge instances.
