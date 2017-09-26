@@ -14,9 +14,10 @@ scripts/prepare_env.sh
 ```shell
 scripts/run_benchmark.sh --topology alexnet
 ```
-Images/sec performance will be reported at the end.
-(add report)
+Images/sec performance will be reported at the end. Below is the example of alexnet performance on KNL.
+    batch size : 256
+    average time : 321 ms
+    benchmark speed : 797 images/s
 
-Scripts are verified on the OSes below:
-1. CentOS 7.4
+Scripts are verified on the OSes: CentOS 7.4.
 
