@@ -5,17 +5,18 @@ There are 3 steps for downloading source code of intel caffe, installing depende
 git clone https://github.com/intel/caffe.git
 ```
 
-2. install dependencies and build intel caffe.
+2. Install dependencies and build intel caffe.
 ```shell
 cd caffe
 scripts/prepare_env.sh
 ```
-3. run benchmark (use alexnet as example).
+3. Run benchmark (use alexnet as example).
 ```shell
 scripts/run_benchmark.sh --topology alexnet
 ```
-images/sec performance will be reported at the end.
+Images/sec performance will be reported at the end.
+(add report)
 
-scripts are verified on the OS below:
+Scripts are verified on the OSes below:
 1. CentOS 7.4
 
