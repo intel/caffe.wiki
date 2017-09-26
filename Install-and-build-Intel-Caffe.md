@@ -1,4 +1,4 @@
-There are 3 steps for downloading source code of intel caffe, installing dependencies, building intel caffe and getting images/sec after running benchmark.
+There are 3 steps getting benchmark performance of intel caffe (images/sec).
 
 1. Get intel caffe source code.
 ```shell
