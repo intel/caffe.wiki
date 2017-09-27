@@ -1,3 +1,6 @@
+To achieve best performance please reference [Recommendations to achieve best performance](https://github.com/intel/caffe/wiki/Recommendations-to-achieve-best-performance) 
+
+
 * Run benchmark (use alexnet as example).
 
 `scripts/run_benchmark.sh --topology alexnet`
