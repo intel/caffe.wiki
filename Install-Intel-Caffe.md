@@ -11,4 +11,5 @@ cd caffe
 scripts/prepare_env.sh
 ```
 3. Run benchmark 
+
 See https://github.com/intel/caffe/wiki/Run-benchmark
