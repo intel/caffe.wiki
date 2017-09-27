@@ -25,5 +25,7 @@ Another unofficial Windows port of Caffe at [redknightlois/caffe] (https://githu
 
 Yet another unofficial Windows port can be found at [willyd/caffe](https://github.com/willyd/caffe). Unlike the previous ports this one builds on top of the CMake build. A super-build project that downloads and builds all Caffe dependencies is also available at [willyd/caffe-builder](https://github.com/willyd/caffe-builder.git). 
 
+* Run Benchmark
 
+See https://github.com/intel/caffe/wiki/Run-benchmark
 
