@@ -53,7 +53,6 @@ CPU frequency needs to be set via intel_pstate driver:
 * Make sure that there are no unnecessary processes during training and scoring. Intel® Distribution of Caffe* is using all available resources and other processes (like monitoring tools, java processes, network traffic etc.) might impact performance.
 * We recommend to compile Intel® Distribution of Caffe* with gcc 4.8.5 (or newer) or with Intel Compiler, see [Build Caffe with Intel Compiler](https://github.com/intel/caffe/wiki/Build-Caffe-with-Intel-Compiler).
 * We recommend compiling Intel® Distribution of Caffe* with MKLDNN engine, see [Installation Guide](https://github.com/intel/caffe/wiki/Installation).
-* [Install Intel Caffe and run performance benchmark](https://github.com/intel/caffe/wiki/Install-and-build-Intel-Caffe).
 
 * With Intel Xeon Scalable processors (Skylake) , we recommend the following configurations:
 
@@ -62,7 +61,7 @@ CPU frequency needs to be set via intel_pstate driver:
 `export KMP_AFFINITY=granularity=fine,compact `
 
 Run with numactl, for example `numactl -l $TARGET_CAFFE_BUILD_DIR/tools/caffe time -iterations 100 -model <modelfile> –engine=MKLDNN`
-
+* With all the configuration set you can try [Install Intel Caffe and run performance benchmark](https://github.com/intel/caffe/wiki/Install-Intel-Caffe).
 # Intel® Distribution of Caffe / Hyper-Parameters configuration:
 * We provide two sets of prototxt files with Hyper-Parameters and network topologies. In default set you will find standard topologies and their configuration used by community. In BKM (Best Know Method) you will find our internally developed solution optimized for Intel MKLDNN and MKL2017 on Intel CPU.
 
