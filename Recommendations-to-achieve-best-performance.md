@@ -59,6 +59,7 @@ CPU frequency needs to be set via intel_pstate driver:
 `export OMP_NUM_THREADS=56`
  
 `export KMP_AFFINITY=granularity=fine,compact `
+After reboot run: `sudo cpupower frequency-set -g performance`
 
 Run with numactl, for example `numactl -l $TARGET_CAFFE_BUILD_DIR/tools/caffe time -iterations 100 -model <modelfile> –engine=MKLDNN`
 * With all the configuration set you can try [Install Intel Caffe and run performance benchmark](https://github.com/intel/caffe/wiki/Install-Intel-Caffe).
