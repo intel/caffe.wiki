@@ -53,7 +53,8 @@ CPU frequency needs to be set via intel_pstate driver:
 * Make sure that there are no unnecessary processes during training and scoring. Intel® Distribution of Caffe* is using all available resources and other processes (like monitoring tools, java processes, network traffic etc.) might impact performance.
 * We recommend to compile Intel® Distribution of Caffe* with gcc 4.8.5 (or newer) or with Intel Compiler, see [Build Caffe with Intel Compiler](https://github.com/intel/caffe/wiki/Build-Caffe-with-Intel-Compiler).
 * We recommend compiling Intel® Distribution of Caffe* with MKLDNN engine, see [Installation Guide](https://github.com/intel/caffe/wiki/Installation).
-
+* Cache cleanup with command
+`sudo sh -c 'echo 3 > /proc/sys/vm/drop_caches'`
 * With Intel Xeon Scalable processors (Skylake) , we recommend the following configurations:
 
 `export OMP_NUM_THREADS=56`
