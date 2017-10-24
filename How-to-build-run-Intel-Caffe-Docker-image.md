@@ -34,7 +34,7 @@ If user is building/running docker behind a proxy, user needs to update proxy se
 
 `$ mkdir -p /etc/systemd/system/docker.service.d`
 
-`sudo vi /etc/systemd/system/docker.service.d/http-proxy.conf`
+`$ sudo vi /etc/systemd/system/docker.service.d/http-proxy.conf`
 
 add below content:
 
@@ -43,9 +43,9 @@ add below content:
 
 and then update configuration and restart the docker service:
 
-`systemctl daemon-reload`
+`$ systemctl daemon-reload`
 
-`systemctl restart docker`
+`$ systemctl restart docker`
 
 ***
 # Solve docker container "apt-get update" failure issue
