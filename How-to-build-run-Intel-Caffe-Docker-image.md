@@ -30,7 +30,7 @@ and run specified docker images by ImageId.
 
 ***
 # Solve docker container proxy issue
-If user is building/running docker behind a proxy, user needs to update proxy setting like below:
+If user is building/running docker behind a HTTP proxy, user needs to update proxy setting like below:
 
 `$ mkdir -p /etc/systemd/system/docker.service.d`
 
@@ -39,7 +39,12 @@ If user is building/running docker behind a proxy, user needs to update proxy se
 add below content:
 
    > [Service]                                                                                                  
-   > Environment="HTTP_PROXY=http://[proxy-addr]:[proxy-port]/" "HTTPS_PROXY=https://[proxy-addr]:[proxy-port]/"
+   > Environment="HTTP_PROXY=http://[proxy-addr]:[proxy-port]/"
+
+Or, if you are behind an HTTPS proxy server, create a file called /etc/systemd/system/docker.service.d/https-proxy.conf that adds the HTTPS_PROXY environment variable like below:
+
+   > [Service]                                                                                                  
+   > Environment="HTTPS_PROXY=https://[proxy-addr]:[proxy-port]/"
 
 and then update configuration and restart the docker service:
 
