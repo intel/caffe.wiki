@@ -20,7 +20,7 @@ As the docker image in docker hub may not be built based on the latest version i
 
 `$ cd docker`
 
-`$ make cpu-ubuntu` or `$ docker build -t caffe:cpu standalone/cpu-ubuntu`
+`$ make cpu-ubuntu` or `$ docker build --build-arg http_proxy=http://proxy-addr:proxy-port/ --build-arg https_proxy=https://proxy-addr:proxy-port/ -t caffe:cpu standalone/cpu-ubuntu`
 
 After build, user can check local docker images by
 
