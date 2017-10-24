@@ -12,15 +12,15 @@ This is a step-by-step tutorial for building Intel caffe with MKLDNN library.
     5. For 32-bit: `./b2 --build-dir=<Boost object directory> toolset=intel stage`
     6. For 64-bit: `./b2 --build-dir=<Boost object directory> address-model=64 toolset=intel stage`
 
-## 2.Update Caffe's code for Intel Compiler supporting.
-- We need to add the `-xHost` flag to the compiler flag settings for better performance on Intel(R) processor
-  1. Added the `-xHost` to the variable **CXX_HARDENING_FLAGS** on line 373 of /path/to/caffe/Makefile.
-  2. Added the `-xHost` to the variable **COMMON_FLAGS** on line 428 of /path/to/caffe/Makefile
-  3. Modified the line 46 and 53 to `$(eval CXXFLAGS += -DMKLDNN_SUPPORTED -xHost)` of /path/to/caffe/Makefile.mkldnn
-
-## 3.Build caffe
+## 2.Build caffe with Makefile
 - cd to `/path/to/caffe` and create the Makefile.config from the Makefile.config.example.
 - Set the variable **CUSTOM_CXX** to /path/to/icpc. e.g:`CUSTOM_CXX := /opt/intel/compilers_and_libraries/linux/bin/intel64/icpc
 `
 - Set the variable **BOOST_ROOT** to /path/to/unzipped_boost_root. e.g:`BOOST_ROOT := /home/user/boost_1_64_0`
 - Run `make all -j$(nproc)' to build the caffe.
+
+## 3.Build caffe with CMake
+- Create folder under caffe. e.g：`mkdir build`
+- `cd build`
+- Run `CC=icc CXX=icpc  cmake .. -DCPU_ONLY=1 -DBOOST_ROOT=<boost path>` to generate makefile
+- Run `CC=icc CXX=icpc CPATH="" make all -j$(nproc)` to build caffe
