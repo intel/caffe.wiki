@@ -12,17 +12,18 @@ General steps:
 $./data/ilsvrc12/get_ilsvrc_aux.sh
 ```
 2. If necessary, perform pre-processing of the training/validation data (e.g., for the images resize height/width).
-3. Create LMDB, using the Intel distribution of Caffe script. It is located in: ``````examples/imagenet/create_imagenet.sh``````. Before run, please verify following parameters of the script:
- - ``````TRAIN_DATA_ROOT ``````and ``````VAL_DATA_ROOT`````` variables point to the path of the training and validation data 
- - ``````GLOG_logtostderr`````` variables are set with following parameters:
+3. Create LMDB with the script as below:
+```
+$examples/imagenet/create_imagenet.sh
+```
+Before run, please verify following parameters of the script:
+   - ``````TRAIN_DATA_ROOT ``````and ``````VAL_DATA_ROOT`````` variables point to the path of the training and validation data 
    - ``````resize_height `````` – the height of the image will be resized according to this 
     - ``````resize_width`````` – the width of the image will be resized according to this value
     - ``````shuffle`````` – if set, during creating LMDB database, entries will be mixed (the order of the entries will be random)
     - ``````encoded`````` – if true the LMDB will be compressed
-    - ``````$TRAIN_DATA_ROOT``````/``````$VAL_DATA_ROOT`````` – previously set path to the downloaded training and validation data
     - ``````$DATA/train.txt`````` or ``````$DATA/val.txt`````` – text file indicates a classification of the images used to training or validation.
     - ``````$EXAMPLE/ilsvrc12_train_lmdb`````` or ``````$EXAMPLE/ilsvrc12_val_lmdb`````` – the path to the location where LMDB will be saved
- - For every new ``````GLOG_logtostderr`````` variable instance, a new LMDB is created, according to the set parameters. 
 4. Use the created LMDB in the Intel distribution of Caffe.
 
 ##Example execution:
@@ -37,23 +38,9 @@ For this guide purposes, examples illustrate this point by importing training an
 TRAIN_DATA_ROOT=/data/imagenet/train/
 VAL_DATA_ROOT=/data/imagenet/val/
 RESIZE=true
-if $RESIZE; then
-  RESIZE_HEIGHT=256
-  RESIZE_WIDTH=256
-else	
-  RESIZE_HEIGHT=0
-  RESIZE_WIDTH=0
-fi
-GLOG_logtostderr=1 $TOOLS/convert_imageset \
-    --resize_height=$RESIZE_HEIGHT \
-    --resize_width=$RESIZE_WIDTH \
-    --shuffle \ 
-    -encoded=true \
-    $TRAIN_DATA_ROOT \
-    $DATA/train.txt \
-    $EXAMPLE/ilsvrc12_train_lmdb
-
-echo "Creating val lmdb..."
+...
+ENCODE=true
+...
 ```
 
 4. Run the script, e.g: ``````./examples/imagenet/create_imagenet.sh`````` 
