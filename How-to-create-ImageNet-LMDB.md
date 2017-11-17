@@ -6,7 +6,7 @@ Intel distribution of Caffe provides script supporting users with creation of LM
 
 General steps:
 
-1. Download training and validation images from http://image-net.org. Each type of files should be stored separately.
+1. Download training and validation images from http://image-net.org, after signing up on the website. Each type of files should be stored separately.  
 2. If necessary, perform pre-processing of the training/validation data (e.g., for the images resize height/width).
 3. Create LMDB, using the Intel distribution of Caffe script. It is located in: ``````examples/imagenet/create_imagenet.sh``````. Before run, please verify following parameters of the script:
  - ``````TRAIN_DATA_ROOT ``````and ``````VAL_DATA_ROOT`````` variables point to the path of the training and validation data 
