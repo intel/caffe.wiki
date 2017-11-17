@@ -6,7 +6,7 @@ Intel distribution of Caffe provides script supporting users with creation of LM
 
 General steps:
 
-1. Download training and validation images from http://image-net.org, after signing up. Each type of files should be stored separately.  
+1. Download training and validation images of ILSVRC2012 from http://image-net.org, after signing up. Each type of files should be stored separately.  
 2. Execute the script for download auxiliary data:
 ```bash
 $./data/ilsvrc12/get_ilsvrc_aux.sh
