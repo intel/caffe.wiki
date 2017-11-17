@@ -9,7 +9,7 @@ General steps:
 1. Download training and validation images from http://image-net.org, after signing up. Each type of files should be stored separately.  
 2. Execute the script for download auxiliary data:
 ```
-``````./data/ilsvrc12/get_ilsvrc_aux.sh``````
+./data/ilsvrc12/get_ilsvrc_aux.sh
 ```
 2. If necessary, perform pre-processing of the training/validation data (e.g., for the images resize height/width).
 3. Create LMDB, using the Intel distribution of Caffe script. It is located in: ``````examples/imagenet/create_imagenet.sh``````. Before run, please verify following parameters of the script:
