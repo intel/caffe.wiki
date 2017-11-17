@@ -47,6 +47,8 @@ ENCODE=true
 
   Results of the script run above:
  ```
+Creating training lmdb...
+...
 Creating val lmdb...
 I1124 10:58:44.212462 193703 convert_imageset.cpp:123] Shuffling data
 I1124 10:58:44.219236 193703 convert_imageset.cpp:126] A total of 50000 images.
@@ -54,18 +56,11 @@ I1124 10:58:44.219633 193703 db_lmdb.cpp:72] Opened lmdb examples/imagenet/ilsvr
 I1124 10:58:51.641278 193703 convert_imageset.cpp:184] Processed 1000 files.
 I1124 10:58:58.952800 193703 convert_imageset.cpp:184] Processed 2000 files.
 I1124 10:59:05.942912 193703 convert_imageset.cpp:184] Processed 3000 files.
-I1124 10:59:13.198263 193703 convert_imageset.cpp:184] Processed 4000 files.
-I1124 10:59:20.982733 193703 convert_imageset.cpp:184] Processed 5000 files.
-
-				             [...]
-
-I1124 11:04:31.749557 193703 convert_imageset.cpp:184] Processed 48000 files.
-I1124 11:04:39.371922 193703 convert_imageset.cpp:184] Processed 49000 files.
-I1124 11:04:46.304036 193703 convert_imageset.cpp:184] Processed 50000 files.
+...
 Done.
 ```
 
-5. The ```ilsvrc12_val_lmdb``` directory should be created by the script, in the path according to the set ```EXAMPLE``` variable.
+5. The ```ilsvrc12_train_lmdb``` and ```ilsvrc12_val_lmdb``` directory should be created by the script, in the path according to the set ```EXAMPLE``` variable.
 6. Update the ```.prototxt``` file of the particular model using in the Intel distribution of Caffe, e.g.,
 
  ```
