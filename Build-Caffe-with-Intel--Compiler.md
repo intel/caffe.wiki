@@ -1,4 +1,4 @@
-Builing the caffe with Intel Compiler allows you to take full advantage of the Intel(R) processor. 
+Builing the caffe with Intel C++ Compiler allows you to take full advantage of the Intel(R) processor. 
 This is a step-by-step tutorial for building Intel caffe with MKLDNN library.
 ## 0.Prerequisite
 The Intel C++ compiler produce optimized code that can run significantly faster by taking advantage of the ever-increasing core count and vector register width in Intel® Xeon® processors and compatible processors. Please install it from this [link](https://software.intel.com/en-us/c-compilers) before executing the following steps.
