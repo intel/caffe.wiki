@@ -11,7 +11,7 @@ Two addtional arguments should be specified in command line for this feature:
           of nodes in total.
 ```
 
-Here is an example for The command for running Intel Caffe with asynchronous SGD:
+Here is an example:
 ```
 mpirun -l -np 5 ./build/tools/caffe train -solver \
     examples/cifar10/cifar10_full_solver.prototxt -n_group 2 -n_server 1
@@ -19,7 +19,7 @@ mpirun -l -np 5 ./build/tools/caffe train -solver \
 ```
 -np 5: 5 processes are created.
 -n_server 1: 1 process is used for parameter server.
--n_group 2: there are 2 groups and 2 processes are included in each group. 
+-n_group 2: there are 2 groups and 2 processes are organized in one group. 
 ```
 
 currently cifar10 is worked with asynchronous SGD. we'll support more topologies later.
