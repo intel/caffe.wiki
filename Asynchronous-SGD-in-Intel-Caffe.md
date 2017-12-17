@@ -22,7 +22,7 @@ mpirun -l -np 5 ./build/tools/caffe train -solver \
 -n_group 2: there are 2 groups and 2 processes are organized in one group. 
 ```
 
-currently cifar10 is worked with asynchronous SGD. we'll support more topologies later.
+Currently the topology for cifar10 in Intel Caffe is verified with asynchronous SGD functionality. we'll verify and support more topologies later.
 
 Reference: 
 
