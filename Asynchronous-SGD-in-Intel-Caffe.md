@@ -1,4 +1,4 @@
-#Asynchronous SGD in Intel Caffe
+# Asynchronous SGD in Intel Caffe
 
 Asynchronous SGD in Intel Caffe is based on hybrid strategy implemented by [1]. Nodes/processes are organized into computation groups. In one group, data parallelism is used for synchronizing gradients between nodes (using MPI all-reduce operation); and asynchronous communication across groups via a set of parameter servers.
 
