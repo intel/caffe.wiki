@@ -13,7 +13,7 @@ scripts/prepare_env.sh
 for multinode, 
 ```shell
 cd caffe
-scripts/prepare_env.sh --host host_file
+scripts/prepare_env.sh --hostfile host_file
 ```
 host_file includes node IPs. For example, it includes IPs of 4 nodes:
 ```
