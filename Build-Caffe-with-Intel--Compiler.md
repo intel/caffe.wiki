@@ -16,7 +16,9 @@ The Intel C++ compiler produce optimized code that can run significantly faster 
 
 ## 2.Build caffe with Makefile
 - cd to `/path/to/caffe` and create the Makefile.config from the Makefile.config.example.
-- Set the variable **CUSTOM_CXX** to /path/to/icpc. e.g:`CUSTOM_CXX := /opt/intel/compilers_and_libraries/linux/bin/intel64/icpc
+- Set the variable **CUSTOM_CXX** and **CUSTOM_CC** to /path/to/icpc and /path/to/icc. e.g:`CUSTOM_CXX := /opt/intel/compilers_and_libraries/linux/bin/intel64/icpc
+`
+`CUSTOM_CXX := /opt/intel/compilers_and_libraries/linux/bin/intel64/icc
 `
 - Set the variable **BOOST_ROOT** to /path/to/unzipped_boost_root. e.g:`BOOST_ROOT := /home/user/boost_1_64_0`
 - Run `make all -j$(nproc)' to build the caffe.
