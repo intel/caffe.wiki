@@ -15,7 +15,7 @@ As the Intel caffe enabled the 8-bit Inference of Convolution Neural Networks in
 - Run the command `python benchmark.py -m latency`.
 
 ## 3.Accuracy Testing
-- Use the [calibration tool](https://github.com/intel/caffe/wiki/Introduction-of-Accuracy-Calibration-Tool-for-8-Bit-Inference) to generate the quantized prototxt with pre-trained FP32 weights.
+- Use the [calibration tool](https://github.com/intel/caffe/wiki/Introduction-of-Accuracy-Calibration-Tool-for-8-Bit-Inference) to generate the quantized prototxt with pre-trained FP32 weights which could be downloaded form this [link](https://github.com/BVLC/caffe/wiki/Model-Zoo).
 - Copy the weights/FP32 prototxt/quantized prototxt to /path/to/benchmark/accuracy folder and rename the corresponding weights/FP32 prototxt/quantized prototxt to the  that pre-existed examples.
 - We strongly suggest you check the file path definitions in the prototxt, it'd be better to use the absolute path rather than relative path.
 
