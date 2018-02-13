@@ -5,7 +5,7 @@ As the Intel caffe enabled the 8-bit Inference of Convolution Neural Networks in
 - Install the [The Intel C++ compiler](https://software.intel.com/en-us/c-compilers) on the AWS cloud instance;
 - Run `source <compiler root>/bin/compilervars.sh {ia32 OR intel64}` or `source <compiler root>/bin/compilervars.csh {ia32 OR intel64}` e.g `source /opt/intel/compilers_and_libraries/linux/bin/compilervars.sh intel64
 `
-- Download the benchmark zip file from [dropbox]();
+- Download the benchmark zip file from [dropbox](https://www.dropbox.com/s/wrla1mcubv66oxt/benchmark.tar.bz2?dl=0);
 - Unzip it and change the working directory to the benchmark folder.
 
 ## 1.Throughput Testing
