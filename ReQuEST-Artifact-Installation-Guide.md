@@ -1,8 +1,8 @@
 As the Intel caffe enabled the 8-bit Inference of Convolution Neural Networks in the 1.1.0 release, we also submitted one paper to ReQuEST 2018.Correspondingly, we provide this step-by-step tutorial to reproduce the result on Amazon aws cloud.
 
 ## 0.Prerequisite
-- Select the AWS cloud instance which contains pre-built caffe;
-- Install the [The Intel C++ compiler](https://software.intel.com/en-us/c-compilers) on the AWS cloud instance;
+- Select the AWS cloud instance which contains pre-built caffe,we're using AWS C5.18xlarge while the AMI is **ami-96f9c9ec** This [link](https://aws.amazon.com/marketplace/pp/B01M0AXXQB) has the detailed information;
+- Install the latest [The Intel C++ compiler](https://software.intel.com/en-us/c-compilers) on the AWS cloud instance, we tested the script on the _icc (ICC) 18.0.1 20171018_;
 - Run `source <compiler root>/bin/compilervars.sh {ia32 OR intel64}` or `source <compiler root>/bin/compilervars.csh {ia32 OR intel64}` e.g `source /opt/intel/compilers_and_libraries/linux/bin/compilervars.sh intel64
 `
 - Download the benchmark zip file from [dropbox](https://www.dropbox.com/s/wrla1mcubv66oxt/benchmark.tar.bz2?dl=0);
