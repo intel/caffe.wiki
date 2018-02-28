@@ -16,7 +16,7 @@ if user want to share host data folder for docker container use, user could use 
 
 ***
 # Build Intel Caffe Docker Image by self
-As the docker image in docker hub may not be built based on the latest version in Intel Caffe github repo, user may want to build Intel Caffe Docker by self. The following is detail steps:
+User may want to build Intel Caffe Docker by self. The following is detail steps:
 
 `$ cd docker`
 
