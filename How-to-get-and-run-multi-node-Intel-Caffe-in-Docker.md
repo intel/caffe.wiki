@@ -44,4 +44,5 @@ Please change the host.txt file and netmask by your own conditions. Before you r
 
 ## Problem
 **Use Docker by non-root user**
+
 Please add non-root user to group docker, and then restart the docker service. If there is no docker group in your host, please create directly.
