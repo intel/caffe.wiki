@@ -1,5 +1,3 @@
-# How to get and run multi-node Intel Caffe in Docker
-
 ## 1. Install Docker and start Docker service
 Refer to [https://docs.docker.com/install/linux/docker-ce/](https://docs.docker.com/install/linux/docker-ce/)
 
