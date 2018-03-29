@@ -1,1 +1,1 @@
-[[C:\xdeng\2017\github\caffe\INTEL OPTIMIZED CAFF PERFORMANCE AND CONVERGENCE _March_2018/Slide1.PNG]]
+[[https://github.com/intel/caffe/tree/release_1.1.0_results/results/INTEL%C2%AE%20OPTIMIZED%20CAFF%20PERFORMANCE%20AND%20CONVERGENCE%20_March_2018/Slide1.PNG]]
