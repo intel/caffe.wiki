@@ -1,0 +1,3 @@
+Please find the 1.1.0 release Performance and Converge Test result at [[https://github.com/intel/caffe/blob/release_1.1.0_results/results/INTEL%C2%AE%20OPTIMIZED%20CAFF%20PERFORMANCE%20AND%20CONVERGENCE%20_March_2018.pdf][INTEL® OPTIMIZED CAFF PERFORMANCE AND CONVERGENCE _March_2018]].
+
+![INTEL® OPTIMIZED CAFF PERFORMANCE AND CONVERGENCE _March_2018](https://github.com/intel/caffe/blob/release_1.1.0_results/results/INTEL%C2%AE%20OPTIMIZED%20CAFF%20PERFORMANCE%20AND%20CONVERGENCE%20_March_2018/Slide1.PNG)
