@@ -1,4 +1,4 @@
-Please find the 1.1.0 release Performance and Converge Test result:
+INTEL® OPTIMIZED CAFFE is optimized with Intel(R) Math Kernel Library for Deep Neural Networks (Intel(R) MKL-DNN) on Intel platforms. Please find the 1.1.0 release https://github.com/intel/caffe/tree/1.1.0 Performance and Converge Test result at [PDF](https://github.com/intel/caffe/blob/release_1.1.0_results/results/INTEL%C2%AE%20OPTIMIZED%20CAFF%20PERFORMANCE%20AND%20CONVERGENCE%20_March_2018.pdf) :
 
 ## ![INTEL® OPTIMIZED CAFF PERFORMANCE AND CONVERGENCE _March_2018](https://github.com/intel/caffe/blob/release_1.1.0_results/results/INTEL%C2%AE%20OPTIMIZED%20CAFF%20PERFORMANCE%20AND%20CONVERGENCE%20_March_2018/Slide1.PNG)
 
