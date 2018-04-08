@@ -29,7 +29,7 @@ An example prepared in `examples/cifar10/train_full_multinode.sh` looks as follo
 ```bash
 OMP_NUM_THREADS=1 \
 mpirun -l -host 127.0.0.1 -n 4 \
-./build/tools/caffe train --solver=examples/cifar10/cifar10_full_solver.prototxt --engine=MKL2017
+./build/tools/caffe train --solver=examples/cifar10/cifar10_full_solver.prototxt
 ```
 There is no need to change the solver protobuf configuration.
 
