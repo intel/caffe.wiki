@@ -79,7 +79,7 @@ snapshot_prefix: "multinode_googlenet"
 All you have to do now, is to run training:
 ```bash
 mpirun --hostfile path/to/hostfile -n 2 ./build/tools/caffe train \
---solver=models/bvlc_googlenet/quick_solver.prototxt --engine=MKL2017
+--solver=models/bvlc_googlenet/quick_solver.prototxt
 ```
 
 #### With LMDB
