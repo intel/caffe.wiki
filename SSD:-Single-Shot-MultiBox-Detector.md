@@ -1,7 +1,7 @@
 # Introduction
 This page covers tips and usage guide for SSD in Intel® Distribution of Caffe*. It should give you a brief introduction to help you run training, inference and scoring. The original project website is https://github.com/weiliu89/caffe/tree/ssd. Please note that it is not 100% identical.
 
-**Important Note**: SSD currently does not work with MKL2017 or MKL-DNN engine on all layers. The engines are already specified per layer in prototxt. Do not specify default engine when using SSD as that would overwrite those. It will change soon when we will have support for SSD-specific concat and dilated convolution layers. Multi-node also does not fully support SSD yet.
+**Important Note**: Multi-node mode does not fully support SSD yet.
 
 ## Changes compared to the original SSD project
 
