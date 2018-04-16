@@ -12,7 +12,7 @@ To support multinode, you need to inject 2 lines of code to initialize MultiSync
      sync = caffe.MultiSync(solver)
      sync.init()
 ```
-Sample code for multinode:
+Sample code for multinode with the lines of code above:
 ```python
      ...
      solver = caffe.SGDSolver('examples/mnist/lenet_auto_solver.prototxt')
