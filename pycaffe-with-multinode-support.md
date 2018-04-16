@@ -1,4 +1,4 @@
-Now Intel Caffe support pycaffe with multinode functionality. You can simply inject 2 lines of code into python code to support multinode. Here takes LeNet as an example. For single node, the python code is:
+Now Intel Caffe (release 1.1.1) supports pycaffe with multinode functionality. You can simply inject 2 lines of code into python code to support multinode. Here takes LeNet as an example. For single node, the python code is:
 ```code
      ...
      solver = caffe.SGDSolver('examples/mnist/lenet_auto_solver.prototxt')
@@ -18,7 +18,7 @@ To support multinode, you need to inject 2 lines of code to initialize MultiSync
         solver.step(1)  # SGD by Caffe
         ...
 ```
-To achieve better performance, we recommend you move gradient update before forward:
+And to achieve better performance by overlapping gradient synchronization and update by forward, we recommend you call update_and_forward function:
 ```code
     ...
     # we need to call step once as test net used shared weights of train net
