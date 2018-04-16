@@ -11,8 +11,8 @@ To support multinode, you need to inject 2 lines of code to initialize MultiSync
 ```code
      ...
      solver = caffe.SGDSolver('examples/mnist/lenet_auto_solver.prototxt')
-     sync = caffe.MultiSync(solver)
-     sync.init()
+     ***sync = caffe.MultiSync(solver)***
+     ***sync.init()***
      ...
      for it in range(niter):
         solver.step(1)  # SGD by Caffe
