@@ -65,7 +65,7 @@ Configure *ansible's* inventory on master machine by adding sections ourmaster a
 [ourcluster]
 192.161.32.[2:4]
 ```
-On each slave machine configure SSH authentication using master machine’s public key, so that you can log in with ssh without a password. Generate RSA key on master machine:
+On each slave machine configure SSH authentication using master machine’s public key, so that you can log in with ssh *HOSTNAME* without a password. Generate RSA key on master machine:
 ```bash
 $ ssh-keygen -t rsa
 ```
