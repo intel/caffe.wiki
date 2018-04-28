@@ -19,8 +19,8 @@ You also can add other parameters. Such as “-v /host/path:/container/path” t
 > \# cat ~/.ssh/id\_rsa.pub >> ~/.ssh/authorized\_keys \
 > \# vi ~/.ssh/config
 
-In ~/.ssh/config file, we should specify Port for each Hostname like following format, otherwise ssh will connect by default 22 port
-> Host ${hostname} \
+In ~/.ssh/config file, we should specify Port of ssh service, like
+> Host * \
 > Port 10010
 
 For security, you can modify the root user’s password of container. Default is “123456”.
