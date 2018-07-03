@@ -2,6 +2,12 @@ The official [installation instructions](http://caffe.berkeleyvision.org/install
 
 These unofficial instructions collect tips and guides but without any guarantees. Please add any missing details and correct any mistakes.
 
+## Conda Package Installation
+- Install bzip2
+- Install miniconda / anaconda (https://conda.io/miniconda.html / https://www.anaconda.com/download/)
+- conda install -c intel caffe
+- run IntelCaffe: ${PREFIX}/bin/caffe, ${PREFIX} is the root installation directory of miniconda or anaconda. 
+
 ## Docker
 - Please follow the instructions (https://github.com/intel/caffe/tree/master/docker)
 - Note that you may need to specify proxy in Dockerfile (e.g., docker/standalone/cpu-ubuntu/Dockerfile)
