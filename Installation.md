@@ -6,7 +6,8 @@ These unofficial instructions collect tips and guides but without any guarantees
 - Install bzip2
 - Install miniconda / anaconda (https://conda.io/miniconda.html / https://www.anaconda.com/download/)
 - conda install -c intel caffe
-- run IntelCaffe: ${PREFIX}/bin/caffe, ${PREFIX} is the root installation directory of miniconda or anaconda. 
+- run IntelCaffe: ${PREFIX}/bin/caffe
+ ${PREFIX} is the root installation directory of miniconda or anaconda. 
 
 ## Docker
 - Please follow the instructions (https://github.com/intel/caffe/tree/master/docker)
