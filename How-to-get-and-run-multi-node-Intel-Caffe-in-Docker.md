@@ -36,9 +36,9 @@ Please change the MasterContainer and SlaveContainer to fit yourself hostname/ip
 
 ## 6\. Run multi-node Intel Caffe test in containers under host network mode
 > \# cd /opt/caffe \
-> \# scripts/run_benchmark.sh --topology alexnet --hostfile host.txt --network tcp --netmask eno3
+> \# python scripts/run_benchmark.py
 
-Please change the host.txt file and netmask by your own conditions. Before you run run_benchmark.sh scripts, you need install “bc” command in container.
+Please change the hostfile, network and netmask field of scripts/benchmark_config_default.json by your own conditions.
 
 ## Problem
 **Use Docker by non-root user**
