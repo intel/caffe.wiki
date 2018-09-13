@@ -6,7 +6,7 @@ This tool is dedicated to run on Intel SkyLake platform which supports the 8-Bit
 ## 1.Usage
 1. Build the caffe firstly, please disable MLSL option by adding `-DUSE_MLSL=0`.
 2. `cd the /path/to/caffe/scripts`
-3. `OMP_NUM_THREADS=%CORE_NUMBER% python calibrator.py -r ../build/ -m /path/to/model_prototxt -w /path/to/weights -i iterations -n accuracy-top1 -l 0.01 -d 0` Note that you need to specify OMP_NUM_THREADS before running calibrator.py, CORE_NUMBER is the physical core number.
+3. `OMP_NUM_THREADS=%CORE_NUMBER% python calibrator.py -r ../build/ -m /path/to/model_prototxt -w /path/to/weights -i iterations -n accuracy-top1 -l 0.01 -d 0` Note that you need to specify OMP_NUM_THREADS to physical core number before running calibrator.py
 4. It will generate the quantized prototxt with the "**_quantized**" postfix. This prototxt will be used for INT8 inference.
 
 ## 2.Tool's Parameters
