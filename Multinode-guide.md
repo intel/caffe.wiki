@@ -14,10 +14,7 @@ There are two general approaches to parallelization. Data parallelism and model 
 ### Data parallelism
 The data parallelization technique runs training on different batches of data on each of the nodes. The data is split among all nodes but the same model is used. It means that the total batch size in a single iteration is equal to the sum of individual batch sizes of all nodes. For example a network is trained on 8 nodes. All of them have batch size of `128`. The (total) batch size in a single iteration of the Stochastic Gradient Descent algorithm is `8*128=1024`.
 
-Intel® Distribution of Caffe\* with MLSL offers two approaches for multi-node training:
-
-- Default - Caffe does Allreduce operation for gradients and then each node is doing SGD locally, followed by Allgather for weights increments.
-- Distributed weights update - Caffe does Reduce-Scatter operation for gradients, then each node is doing SGD locally, followed by Allgather for weights increments.
+Intel® Distribution of Caffe\* with MLSL average gradients of multi-node training by using Allreduce operation.
 
 ### Distribution of data
 One approach is to divide your training data set into disjoint subsets of roughly equal size. Distribute each subset into each node used for training. Run the multinode training with data layer prepared accordingly, which means either preparing separate proto configurations or placing each subset in exactly the same path for each node.
@@ -135,7 +132,7 @@ Make a copy of `Makefile.config.example`, and name it `Makefile.config`
 ```bash
 $ cp Makefile.config.example Makefile.config
 ```
-Open `Makefile.config` in your favorite editor and uncomment `USE_MLSL` variable.
+Open `Makefile.config` in your favorite editor and make sure the `USE_MLSL` variable is uncommented (by default it's uncommented).
 ```
 # Intel(r) Machine Learning Scaling Library (uncomment to build with MLSL)
 USE_MLSL := 1
@@ -165,7 +162,7 @@ $ make -j <number_of_physical_cores> -k
 $ cd ..
 ```
 ### Populating Caffe Binaries across Cluster Nodes
-After successful build synchronize intelcaffe directories on the slave machines.
+After successful build, then synchronize intelcaffe directories onto the slave machines. By the way, if you're building intelcaffe on a NFS directory which can be accessed by all nodes (including master and slaves), then you don't need to do below synchronization.
 ```bash
 $ ansible ourcluster -m synchronize -a ‘src=~/intelcaffe dest=~/’
 ```
@@ -173,6 +170,7 @@ $ ansible ourcluster -m synchronize -a ‘src=~/intelcaffe dest=~/’
 Instructions on how to train CIFAR10 and GoogLeNet are explained in more details in [Multi-node CIFAR10 tutorial](multinode-cifar10) and [Multi-node GoogLeNet tutorial](Multinode-googlenet). It is recommended to do CIFAR10 tutorial before you proceed. Here, the GoogLeNet will be trained on 4 node cluster. If you want to learn more about GoogLeNet training see the tutorial mentioned above as well.
 
 Before you can train anything you need to prepare the dataset. It is assumed that you have already downloaded the ImageNet training and validation datasets, and they are stored on each node in `/home/data/imagenet/train` directory for training set and `/home/data/imagenet/val` for validation set. For details you can look at the Data Preparation section of BVLC Caffe examples at http://caffe.berkeleyvision.org/gathered/examples/imagenet.html. You can use your own data sets as well.
+We prefer to transform the datasets into lmdb format by using scripts like `examples/imagenet/create_imagenet.sh`.
 
 Next step is to create machine file `~/mpd.hosts` on master node for controlling the placement of MPI process across the machines:
 ```Ini
@@ -200,7 +198,7 @@ Update lmdb path in your model file `models/intel_optimized_models/multinode/goo
    mean_value: 123
    }
    image_data_param {
-   source: "/home/data/train.txt"
+   source: "/home/data/ilsvrc12_train_lmdb"
    batch_size: 256
    shuffle: true
    }
@@ -220,7 +218,7 @@ Update lmdb path in your model file `models/intel_optimized_models/multinode/goo
    mean_value: 123
    }
    image_data_param {
-   source: "/home/data/val.txt"
+   source: "/home/data/ilsvrc12_val_lmdb"
    batch_size: 50
    new_width: 256
    new_height: 256
@@ -229,21 +227,71 @@ Update lmdb path in your model file `models/intel_optimized_models/multinode/goo
 ```
 Synchronize the `intelcaffe` directories, change your working directory to `intelcaffe`.
 
-Configure Intel® Machine Learning Scaling Library.
-```bash
-$ source external/mlsl/l_mlsl_2017.1.016/intel64/bin/mlslvars.sh
+For intelcaffe multi-node training, we have maturing script `run_intelcaffe.sh` to use, below are its all available parameters you can specify. Usually, you only need subset of them for your scratch training unless you're seeking for a better scaling performance of training or other functions like model re-training or network environment benchmarking etc.
+Anyway, have a happy try. Any issues encountered, welcome to file an issue against it.
+
 ```
+./scripts/run_intelcaffe.sh
+Usage:
+  ./scripts/run_intelcaffe.sh [--hostfile host_file] [--solver solver_file]
+               [--weights weight_file] [--num_omp_threads num_omp_threads]
+               [--network opa/tcp] [--netmask tcp_netmask] [--debug on/off]
+               [--mode train/time/none] [--benchmark all/qperf/mpi/none]
+               [--iteration iter] [--model_file deploy.prototxt]
+               [--snapshot snapshot.caffemodel]
+               [--num_mlsl_servers num_mlsl_servers]
+               [--internal_thread_pin on/off]
+               [--output output_folder]
+               [--mpibench_bin mpibench_bin]
+               [--mpibench_param mpibench_param]
+               [--caffe_bin  caffe_binary_path]
+               [--cpu cpu_model]
+               [--msg_priority on/off] [--msg_priority_threshold 10000]
+               [--mpi_iallreduce_algo mpi_iallreduce_algo]
+               [--ppn ppn]
+
+  Parameters:
+    hostfile: host file includes list of nodes. Only used if you're running with multinode
+    solver: need to be specified a solver file if mode is train
+    weight_file: weight file for finetuning
+    num_omp_threads: number of OpenMP threads
+    network: opa(default), tcp
+    netmask: only used if network is tcp, which is the name of network interface card of the host node you're using
+    debug: off(default). MLSL debug information is outputed if it's on
+    mode: train(default), time, none(not to run caffe test)
+    benchmark: none(disabled by default). Includes qperf, all-reduce performance
+      Dependency: user needs to install qperf, Intel MPI library (including IMB-MPI1);
+                  and add them in system path.
+    iteration and model_file: only used if mode is time (caffe time)
+    snapshot: it's specified if train is resumed
+    num_mlsl_servers: number of MLSL ep servers
+    internal_thread_pin: on(default). pin internal threads to 2 CPU cores for reading data.
+    output_folder: output folder for storing results
+    mpibench_bin: IMB-MPI1 (default). relative path of binary of mpi benchmark.
+    mpibench_param: allreduce (default). parameter of mpi benchmark.
+    caffe_binary_path: path of caffe binary.
+    cpu_model: specify cpu model and use the optimal settings if the CPU is not
+               included in supported list. Value: bdw, knl, skx and knm.
+               bdw - Broadwell, knl - Knights Landing, skx - Skylake,
+               knm - Knights Mill.
+    msg_priority: off (default). Enable/disable message priority in MLSL.
+    msg_priority_threshold: 10000 (default), if message priority is on.
+    mpi_iallreduce_algo: adjust MPI iallreduce algorithms for synchronizing gradients in nodes.
+    ppn: process per node. default is 1.
+```
+
 And start the training process with the following command:
 ```bash
-$ ./scripts/run_intelcaffe.sh --host ~/mpd.hosts --solver \
-      models/intel_optimized_models/multinode/googlenet_4nodes/solver.prototxt
+$ ./scripts/run_intelcaffe.sh --hostfile ~/mpd.hosts --solver \
+      models/intel_optimized_models/multinode/googlenet_4nodes/solver.prototxt --network \
+      tcp --netmask eth0 --benchmark none
 ```
-Log from the training process will be written to result-{date}/outputCluster-{cpu_model}-{num_nodes}.txt file.
+Log from the training process will be written to result-{date}/outputCluster-{cpu_model}-{num_nodes}.txt file. And the trained model weight file will be saved to the path you specified on the solver file, here it is under `models/intel_optimized_models/multinode/googlenet_4nodes/googlenet_iter_350000.caffemodel`.
 
 ### Test the trained network
 When the training is finished, you can test how your network has trained with the following command:
 ```bash
-$ ./build/tools/caffe test --model=models/intel_optimized_models/multinode/train_val.prototxt 
+$ ./build/tools/caffe test --model=models/intel_optimized_models/multinode/googlenet_4nodes/train_val.prototxt 
   --weights=models/intel_optimized_models/multinode/googlenet_4nodes/googlenet_iter_350000.caffemodel --iterations=1000
 ```
 Look at the bottom lines of output from the above command which contains `loss3/top-1` and `loss3/top-5`. The values should be around `loss3/top-1 = 0.69` and `loss3/top-5 = 0.886`.
