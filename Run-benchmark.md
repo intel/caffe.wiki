@@ -13,7 +13,11 @@
 ## How to run benchmark
 1. You can use below script to issue benchmarking test; if you don't specify the config file, we provide a default config file under 'scripts/benchmark_config_default.json' which will run inference latency test for different models:
 ```bash
-# scripts/run_benchmark.py -c/--configfile your_config_file.json[scripts/benchmark_config_default.json]
+# Single socket inference:
+# CAFFE_INFERENCE_MEM_OPT=1 scripts/run_benchmark.py -c/--configfile your_config_file.json
+# Training:
+# scripts/run_benchmark.py -c/--configfile your_config_file.json
+# [scripts/benchmark_config_default.json]
 ```
 2. After your running is done, you can check your final results or failure logs under 'result-benchmark-YearMonthDayHourMinuteSecond.log'; for more detailed logs you can check on 'result-platform-topology-YearMonthDayHourMinuteSecond.log'.
 ## How to config your benchmark config file
