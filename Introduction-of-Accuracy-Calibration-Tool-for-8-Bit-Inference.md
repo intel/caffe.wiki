@@ -15,10 +15,7 @@ Currently, we supports seven parameters as the input of the tool while the first
 * -w/--weights: the pre-trained FP32 weights of the model;
 * -m/--model: the prototxt of the model;
 * -i/--iterations: equal to test iteration definition, usually its value equal to epoch/batch size;
-* -n/--blob_name: the blob name which used for expected accuracy or detection output value.   
-* -fu/--first_conv_force_u8: enable the inference optimization of first layer INT8 convolution. Note that the new caffemodel will be generated.
-
-Below is a typical accuracy layer description, in this case, you need to specify the top blob name *accuracy-top1* as the input.
+* -n/--blob_name: the blob name which used for expected accuracy or detection output value. E.g., below is a typical accuracy layer description, in this case, you need to specify the top blob name *accuracy-top1* as the input.
 ```prototxt
 layer {
    name: "accuracy/top-1"
@@ -34,4 +31,4 @@ layer {
 
 * -l/--accuracy_loss: tolerance for accuracy loss, the default value is 0.01(which means %1).This is not a mandatory option.
 * -d/--detection: inference type is detection or classification, the default value is 0(classification) while 1 stands for detection, e.g ssd. This is not a mandatory option.
-
+* -fu/--first_conv_force_u8: enable the inference optimization of first layer INT8 convolution. Note that the new caffemodel will be generated.
