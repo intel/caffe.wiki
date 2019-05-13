@@ -17,7 +17,8 @@ Currently, we supports seven parameters as the input of the tool while the first
 * -i/--iterations: equal to test iteration definition, usually its value equal to epoch/batch size;
 * -n/--blob_name: the blob name which used for expected accuracy or detection output value.   
 * -fu/--first_conv_force_u8: enable the inference optimization of first layer INT8 convolution. Note that the new caffemodel will be generated.
-e.g, below is a typical accuracy layer description, in this case, you need to specify the top blob name *accuracy-top1* as the input.
+
+Below is a typical accuracy layer description, in this case, you need to specify the top blob name *accuracy-top1* as the input.
 ```prototxt
 layer {
    name: "accuracy/top-1"
